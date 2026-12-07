@@ -68,8 +68,13 @@
   .route-stop .info{flex:1;min-width:0}
   .route-stop .info b{font-size:13.5px;display:block}
   .route-stop .info small{color:var(--muted)}
-  .route-stop .btns{display:flex;flex-direction:column;gap:2px}
+  .route-stop .btns{display:grid;grid-template-columns:1fr 1fr;gap:2px}
   .route-stop .btns button{padding:0 6px;font-size:11px;line-height:1.6}
+  .route-stop .info{cursor:pointer}
+  .route-stop .info:hover b{color:var(--route)}
+  .day-head .day-btns{margin-left:auto;display:flex;gap:4px;flex-shrink:0}
+  .day-head .day-btns button{padding:1px 8px;font-size:11px;line-height:1.7;white-space:nowrap}
+  .stop-ico{background:var(--accent);color:#fff !important;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.5)}
   .route-foot{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
   .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
   #global-search{margin-bottom:8px}
@@ -105,6 +110,7 @@
         <button id="back-btn">‹ Back to Japan</button>
         <b id="detail-title"></b>
         <span id="detail-count"></span>
+        <button id="simple-btn" style="margin-left:auto" title="Toggle a clean map with only your route stops">Simplified</button>
       </div>
       <div id="detail-map"></div>
     </div>
@@ -191,7 +197,8 @@ function savedMatch(pref, name){ return placesIn(pref).find(x=>x.name.toLowerCas
 
 // ---- street-level detail map (Leaflet + OpenStreetMap) ----
 const PREF_CENTERS = {1:[43.06,141.35],2:[40.82,140.74],3:[39.70,141.15],4:[38.27,140.87],5:[39.72,140.10],6:[38.24,140.36],7:[37.75,140.47],8:[36.34,140.45],9:[36.57,139.88],10:[36.39,139.06],11:[35.86,139.65],12:[35.61,140.12],13:[35.69,139.69],14:[35.45,139.64],15:[37.90,139.02],16:[36.70,137.21],17:[36.59,136.63],18:[36.07,136.22],19:[35.66,138.57],20:[36.65,138.18],21:[35.39,136.72],22:[34.98,138.38],23:[35.18,136.91],24:[34.73,136.51],25:[35.00,135.87],26:[35.02,135.76],27:[34.69,135.52],28:[34.69,135.18],29:[34.69,135.83],30:[34.23,135.17],31:[35.50,134.24],32:[35.47,133.05],33:[34.66,133.93],34:[34.40,132.46],35:[34.19,131.47],36:[34.07,134.56],37:[34.34,134.04],38:[33.84,132.77],39:[33.56,133.53],40:[33.59,130.40],41:[33.25,130.30],42:[32.74,129.87],43:[32.80,130.71],44:[33.24,131.61],45:[31.91,131.42],46:[31.56,130.56],47:[26.21,127.68]};
-let lmap = null, markerLayer = null;
+let lmap = null, markerLayer = null, savedMarkers = {};
+let simpleMode = false, baseDetailed = null, baseSimple = null;
 const detailWrap = document.getElementById("detail-wrap");
 
 function popupHtml(name, desc, pref){
@@ -223,32 +230,71 @@ function showDetail(){
     `${placesIn(pref).length} saved${cat.length? ` · ${cat.length.toLocaleString()} in database`:""} · zoom in for street level`;
   if(!lmap){
     lmap = L.map("detail-map", {preferCanvas:true});
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+    baseDetailed = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
       maxZoom: 19,
       attribution: 'Tiles &copy; Esri &mdash; Sources: Esri, HERE, OpenStreetMap contributors'
-    }).addTo(lmap);
+    });
+    // clean streets-only basemap for simplified mode
+    baseSimple = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 16,
+      attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, OpenStreetMap contributors'
+    });
+    baseDetailed.addTo(lmap);
     lmap.on("popupopen", wirePopup);
   }
+  // swap basemap to match the mode
+  const want = simpleMode ? baseSimple : baseDetailed;
+  const drop = simpleMode ? baseDetailed : baseSimple;
+  if(!lmap.hasLayer(want)){ drop.remove(); want.addTo(lmap); }
+  lmap.setMaxZoom(simpleMode ? 16 : 19);
+  if(lmap.getZoom() > lmap.getMaxZoom()) lmap.setZoom(lmap.getMaxZoom());
+  const sbtn = document.getElementById("simple-btn");
+  sbtn.textContent = simpleMode ? "Detailed" : "Simplified";
+  sbtn.onclick = ()=>{ simpleMode = !simpleMode; showDetail(); };
+
   if(markerLayer){ markerLayer.remove(); }
   markerLayer = L.layerGroup().addTo(lmap);
-  // database places: small blue dots
-  for(const p of cat){
-    const m = L.circleMarker([p.la, p.ln], {radius:4, color:"#2f6f8f", weight:1, fillColor:"#5aa3c7", fillOpacity:.6});
-    const pop = m.bindPopup(()=>popupHtml(p.n, p.d, pref)).getPopup();
-    pop._pdata = {la:p.la, ln:p.ln, desc:p.d, name:p.n};
-    m.addTo(markerLayer);
+  savedMarkers = {};
+  if(!simpleMode){
+    // database places: small blue dots
+    for(const p of cat){
+      const m = L.circleMarker([p.la, p.ln], {radius:4, color:"#2f6f8f", weight:1, fillColor:"#5aa3c7", fillOpacity:.6});
+      const pop = m.bindPopup(()=>popupHtml(p.n, p.d, pref)).getPopup();
+      pop._pdata = {la:p.la, ln:p.ln, desc:p.d, name:p.n};
+      m.addTo(markerLayer);
+    }
+    // saved places: bigger accent dots on top
+    for(const p of saved){
+      const m = L.circleMarker([p.lat, p.lng], {radius:7, color:"#fff", weight:1.5, fillColor:"#e05a72", fillOpacity:.95});
+      const pop = m.bindPopup(()=>popupHtml(p.name, p.notes, pref)).getPopup();
+      pop._pdata = {la:p.lat, ln:p.lng, desc:p.notes, name:p.name};
+      m.addTo(markerLayer);
+      savedMarkers[p.id] = m;
+    }
+  } else {
+    // simplified: only the route's stops in this prefecture, numbered in route order
+    let n = 0;
+    for(const r of state.route){
+      const p = byId(r.id);
+      if(!(p && p.pref===pref && p.lat)) continue;
+      n++;
+      const ico = L.divIcon({className:"stop-ico", html:String(n), iconSize:[24,24], iconAnchor:[12,12], popupAnchor:[0,-12]});
+      const m = L.marker([p.lat, p.lng], {icon:ico});
+      const pop = m.bindPopup(()=>popupHtml(p.name, p.notes, pref)).getPopup();
+      pop._pdata = {la:p.lat, ln:p.lng, desc:p.notes, name:p.name};
+      m.addTo(markerLayer);
+      savedMarkers[p.id] = m;
+    }
   }
-  // saved places: bigger accent dots on top
-  for(const p of saved){
-    const m = L.circleMarker([p.lat, p.lng], {radius:7, color:"#fff", weight:1.5, fillColor:"#e05a72", fillOpacity:.95});
-    const pop = m.bindPopup(()=>popupHtml(p.name, p.notes, pref)).getPopup();
-    pop._pdata = {la:p.lat, ln:p.lng, desc:p.notes, name:p.name};
-    m.addTo(markerLayer);
+  // route lines: one per day, through in-prefecture stops that have coordinates
+  const byDayPts = {};
+  for(const r of state.route){
+    const p = byId(r.id);
+    if(p && p.pref===pref && p.lat) (byDayPts[r.day] = byDayPts[r.day]||[]).push([p.lat,p.lng]);
   }
-  // route line through in-prefecture stops that have coordinates
-  const stops = state.route.map(r=>byId(r.id)).filter(p=>p && p.pref===pref && p.lat);
-  if(stops.length > 1){
-    L.polyline(stops.map(p=>[p.lat,p.lng]), {color:"#f0b429", weight:2.5, dashArray:"6 5", opacity:.9}).addTo(markerLayer);
+  for(const d in byDayPts){
+    if(byDayPts[d].length > 1)
+      L.polyline(byDayPts[d], {color:"#f0b429", weight:2.5, dashArray:"6 5", opacity:.9}).addTo(markerLayer);
   }
   if(showDetail._lastPref !== pref){
     if(saved.length){
@@ -418,6 +464,64 @@ function renderPref(){
   };
 }
 
+// ---- routing helpers ----
+function focusPlace(id){
+  const p = byId(id);
+  if(!p) return;
+  selectedPref = p.pref;
+  renderAll();
+  if(p.lat && lmap){
+    lmap.setView([p.lat, p.lng], 17);
+    const m = savedMarkers[id];
+    if(m) m.openPopup();
+  }
+}
+function sqDist(a, b){
+  const dx = a.lat - b.lat, dy = (a.lng - b.lng) * Math.cos(a.lat * Math.PI/180);
+  return dx*dx + dy*dy;
+}
+// Reorder a day's stops greedily: keep the first stop, then always hop to the
+// nearest remaining one. Stops without coordinates stay at the end of the day.
+function optimizeDay(day){
+  const idx = state.route.map((r,i)=>i).filter(i=>state.route[i].day===day);
+  const stops = idx.map(i=>state.route[i]);
+  const withC = stops.filter(r=>{ const p=byId(r.id); return p && p.lat; });
+  const noC   = stops.filter(r=>{ const p=byId(r.id); return !(p && p.lat); });
+  if(withC.length < 3) return;
+  const ordered = [withC.shift()];
+  while(withC.length){
+    const last = byId(ordered[ordered.length-1].id);
+    let bi = 0, bd = Infinity;
+    withC.forEach((r,i)=>{ const d = sqDist(last, byId(r.id)); if(d < bd){ bd = d; bi = i; } });
+    ordered.push(withC.splice(bi,1)[0]);
+  }
+  const newStops = ordered.concat(noC);
+  idx.forEach((i,k)=>{ state.route[i] = newStops[k]; });
+  save(); renderAll();
+}
+function dayCoordStops(day){
+  return state.route.filter(r=>r.day===day).map(r=>byId(r.id)).filter(p=>p && p.lat);
+}
+// Apple Maps multi-stop directions: saddr = first stop, daddr chained with "+to:".
+function appleMapsDayUrl(day){
+  const pts = dayCoordStops(day);
+  if(pts.length < 2) return null;
+  const c = p=>`${p.lat},${p.lng}`;
+  return `https://maps.apple.com/?saddr=${c(pts[0])}&daddr=${pts.slice(1).map(c).join("+to:")}&dirflg=w`;
+}
+// Directions from the previous coordinate stop of the same day to this one.
+function routeToUrl(i){
+  const r = state.route[i], p = byId(r.id);
+  if(!p || !p.lat) return null;
+  for(let j=i-1; j>=0; j--){
+    const q = state.route[j];
+    if(q.day !== r.day) break;
+    const pp = byId(q.id);
+    if(pp && pp.lat) return `https://maps.apple.com/?saddr=${pp.lat},${pp.lng}&daddr=${p.lat},${p.lng}&dirflg=w`;
+  }
+  return `https://maps.apple.com/?daddr=${p.lat},${p.lng}&dirflg=w`;
+}
+
 // ---- route panel ----
 function dayDate(day){
   if(!state.start) return "";
@@ -439,7 +543,11 @@ function renderRoute(){
     if(e.r.day !== curDay){
       curDay = e.r.day;
       const prefs = [...new Set(entries.filter(x=>x.r.day===curDay).map(x=>PREF_NAMES[x.p.pref]))].join(" · ");
-      html += `<div class="day-head"><b>Day ${curDay}${dayDate(curDay)}</b><small>${prefs}</small></div>`;
+      const nCoord = dayCoordStops(curDay).length;
+      let btns = "";
+      if(nCoord >= 3) btns += `<button data-opt="${curDay}" title="Reorder this day's stops nearest-first">Nearest first</button>`;
+      if(nCoord >= 2) btns += `<button data-amap="${curDay}" title="Open the whole day as multi-stop directions in Apple Maps"> Maps</button>`;
+      html += `<div class="day-head"><b>Day ${curDay}${dayDate(curDay)}</b><small>${prefs}</small>${btns? `<span class="day-btns">${btns}</span>`:""}</div>`;
     }
     n++;
     const dayOpts = Array.from({length:lastDay+1},(_,k)=>k+1)
@@ -447,12 +555,13 @@ function renderRoute(){
     html += `
     <div class="route-stop">
       <div class="num">${n}</div>
-      <div class="info"><b>${esc(e.p.name)}</b><small>${PREF_NAMES[e.p.pref]} · ${esc(e.p.cat)}</small></div>
+      <div class="info" data-focus="${e.p.id}" title="${e.p.lat? "Show on the map":"No coordinates for this place"}"><b>${esc(e.p.name)}</b><small>${PREF_NAMES[e.p.pref]} · ${esc(e.p.cat)}</small></div>
       <select class="day-sel" data-i="${e.i}" title="Day">${dayOpts}</select>
       <div class="btns">
         <button data-mv="-1" data-i="${e.i}" title="Move up">▲</button>
         <button data-mv="1" data-i="${e.i}" title="Move down">▼</button>
         <button data-rm="${e.i}" title="Remove">✕</button>
+        ${e.p.lat? `<button data-dir="${e.i}" title="Directions from the previous stop (Apple Maps)">➔</button>`:""}
       </div>
     </div>`;
   }
@@ -460,7 +569,19 @@ function renderRoute(){
   el.querySelectorAll("select.day-sel").forEach(s=>{
     s.onchange = ()=>{ state.route[+s.dataset.i].day = +s.value; save(); renderAll(); };
   });
-  el.querySelectorAll("button").forEach(b=>{
+  el.querySelectorAll(".route-stop .info[data-focus]").forEach(d=>{
+    d.onclick = ()=> focusPlace(d.dataset.focus);
+  });
+  el.querySelectorAll("button[data-opt]").forEach(b=>{
+    b.onclick = ()=> optimizeDay(+b.dataset.opt);
+  });
+  el.querySelectorAll("button[data-amap]").forEach(b=>{
+    b.onclick = ()=>{ const u = appleMapsDayUrl(+b.dataset.amap); if(u) window.open(u, "_blank"); };
+  });
+  el.querySelectorAll("button[data-dir]").forEach(b=>{
+    b.onclick = ()=>{ const u = routeToUrl(+b.dataset.dir); if(u) window.open(u, "_blank"); };
+  });
+  el.querySelectorAll(".route-stop .btns button[data-i], .route-stop .btns button[data-rm]").forEach(b=>{
     b.onclick = ()=>{
       if(b.dataset.rm!==undefined){ state.route.splice(+b.dataset.rm,1); }
       else {
