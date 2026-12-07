@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15171c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Japan Trip">
 <title>Japan Trip Planner</title>
 <script src="../dist/jpmap.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -48,6 +52,7 @@
   .place-top b{font-size:14px;flex:1}
   .cat{font-size:11px;background:var(--chip);border-radius:20px;padding:2px 9px;white-space:nowrap}
   .cat-sm{font-size:10px;padding:1px 7px}
+  .cat-tog{cursor:pointer;user-select:none}
   #cat-legend{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 10px}
   .place p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
   .place .actions{margin-top:8px;display:flex;gap:6px}
@@ -96,6 +101,34 @@
   a{color:var(--route)}
   .db-top a, .maplink{font-size:11.5px;text-decoration:none;white-space:nowrap}
   .maplink{margin-right:2px}
+
+  /* ---- mobile (iPhone) ---- */
+  *{-webkit-tap-highlight-color:transparent}
+  @media(max-width:760px){
+    body{padding-bottom:env(safe-area-inset-bottom)}
+    header{padding:12px max(16px, env(safe-area-inset-left)) 4px;gap:8px;flex-wrap:wrap}
+    header h1{font-size:19px}
+    header span{font-size:12px}
+    .layout{padding:8px max(10px, env(safe-area-inset-left)) 18px;gap:12px}
+    .card{padding:12px;border-radius:14px}
+    #detail-map{height:62vh;min-height:340px}
+    /* inputs at 16px so iOS Safari doesn't zoom in on focus */
+    input,select,textarea{font-size:16px}
+    .route-stop select.day-sel{font-size:14px;padding:6px 8px}
+    /* comfortable touch targets */
+    button{padding:9px 14px;font-size:14px;border-radius:10px}
+    .route-stop .btns{grid-template-columns:1fr 1fr;gap:5px}
+    .route-stop .btns button{padding:6px 10px;font-size:14px;line-height:1.3;min-width:40px}
+    .day-head{flex-wrap:wrap;row-gap:4px}
+    .day-head .day-btns button{padding:5px 10px;font-size:12px}
+    .route-stop{padding:10px}
+    .route-stop .num{width:28px;height:28px;font-size:13px}
+    .route-stop .info b{font-size:15px}
+    .g-row button{padding:6px 14px}
+    .detail-head{flex-wrap:wrap;row-gap:6px}
+    .legend{gap:10px;font-size:11px}
+    #hover-name{font-size:13px}
+  }
 </style>
 </head>
 <body>
@@ -135,7 +168,14 @@
 
   <div class="card">
     <h2>Your Route</h2>
-    <div id="cat-legend"></div>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <select id="browse-sel" style="width:auto;flex:1">
+        <option value="off">Browse: off — route below</option>
+        <option value="all">All places</option>
+        <option value="offroute">Places not on the route</option>
+      </select>
+    </div>
+    <div id="cat-legend" title="Click a type to filter"></div>
     <input id="global-search" placeholder="Search all locations to add a stop…" autocomplete="off">
     <div id="global-results"></div>
     <div id="route-list"><div class="empty">No stops yet. Open a prefecture and press “+ Route” on a place.</div></div>
@@ -207,10 +247,13 @@ function maxDay(){ return state.route.reduce((m,r)=>Math.max(m,r.day), 0); }
 // ---- places database (read-only catalog, loaded from places-db.json) ----
 let catalog = {};        // pref code -> [{n, la, ln, d}]
 let dbQuery = "";
+const fixDbPlace = p=>({...p, n:p.n.replace(/\s*\n\s*/g," · ")});
 fetch("places-db.json").then(r=>r.json()).then(db=>{
-  catalog[db.pref] = db.places.map(p=>({...p, n:p.n.replace(/\s*\n\s*/g," · ")}));
+  if(db.prefs){ for(const k in db.prefs) catalog[+k] = db.prefs[k].places.map(fixDbPlace); } // v2: multi-prefecture
+  else catalog[db.pref] = db.places.map(fixDbPlace);                                        // v1: Tokyo only
   renderAll();
 }).catch(()=>{});
+const dbCat = p => p.c || "Sight";
 function catalogIn(pref){ return catalog[pref] || []; }
 function mapsLink(p){ return `https://www.google.com/maps?q=${p.la},${p.ln}`; }
 function savedMatch(pref, name){ return placesIn(pref).find(x=>x.name.toLowerCase()===name.toLowerCase()); }
@@ -232,7 +275,7 @@ function wirePopup(e){
   if(!btn) return;
   btn.onclick = ()=>{
     let p = savedMatch(selectedPref, d.name);
-    if(!p){ p = {id:uid(), pref:selectedPref, name:d.name, cat:"Sight", notes:d.desc||"", lat:d.la, lng:d.ln}; state.places.push(p); }
+    if(!p){ p = {id:uid(), pref:selectedPref, name:d.name, cat:d.c||"Sight", notes:d.desc||"", lat:d.la, lng:d.ln}; state.places.push(p); }
     addStop(p.id);
     lmap.closePopup();
   };
@@ -278,9 +321,9 @@ function showDetail(){
   if(!simpleMode){
     // database places: small blue dots
     for(const p of cat){
-      const m = L.circleMarker([p.la, p.ln], {radius:4, color:"#2f6f8f", weight:1, fillColor:"#5aa3c7", fillOpacity:.6});
+      const m = L.circleMarker([p.la, p.ln], {radius:4, color:"#2f6f8f", weight:1, fillColor:catColor(dbCat(p)), fillOpacity:.6});
       const pop = m.bindPopup(()=>popupHtml(p.n, p.d, pref)).getPopup();
-      pop._pdata = {la:p.la, ln:p.ln, desc:p.d, name:p.n};
+      pop._pdata = {la:p.la, ln:p.ln, desc:p.d, name:p.n, c:dbCat(p)};
       m.addTo(markerLayer);
     }
     // saved places: bigger dots on top, colored by category
@@ -495,6 +538,7 @@ function focusPlace(id){
     const m = savedMarkers[id];
     if(m) m.openPopup();
   }
+  if(window.innerWidth <= 760) document.querySelector(".map-card").scrollIntoView({behavior:"smooth"});
 }
 function sqDist(a, b){
   const dx = a.lat - b.lat, dy = (a.lng - b.lng) * Math.cos(a.lat * Math.PI/180);
@@ -617,58 +661,88 @@ function renderRoute(){
   });
 }
 
-// ---- global search: find any location (saved or database) and add it to the route ----
-function globalSearch(q){
-  q = q.trim().toLowerCase();
-  if(q.length < 2) return [];
-  const out = [];
-  for(const p of state.places){
-    if(p.name.toLowerCase().includes(q) || (p.notes||"").toLowerCase().includes(q))
-      out.push({kind:"saved", id:p.id, name:p.name, pref:p.pref, sub:p.cat});
-  }
-  for(const pref of Object.keys(catalog)){
-    for(const p of catalog[pref]){
-      if(out.length >= 20) break;
-      if(p.n.toLowerCase().includes(q) || (p.d && p.d.toLowerCase().includes(q))){
-        const saved = savedMatch(+pref, p.n);
-        if(saved){ if(!out.some(o=>o.id===saved.id)) out.push({kind:"saved", id:saved.id, name:saved.name, pref:+pref, sub:saved.cat}); }
-        else out.push({kind:"db", ref:p, name:p.n, pref:+pref, sub:p.d? p.d.slice(0,60) : "database"});
-      }
-    }
-  }
-  return out.slice(0,20);
-}
+// ---- browse & search: every place (saved or database), filterable by type ----
 function addStop(id){
   if(!onRoute(id)) state.route.push({id, day: maxDay() || 1});
   save(); renderAll();
 }
-document.getElementById("cat-legend").innerHTML = CATS.map(c=>catChip(c, true)).join("");
-const gIn = document.getElementById("global-search");
-const gOut = document.getElementById("global-results");
-gIn.oninput = ()=>{
-  const hits = globalSearch(gIn.value);
-  if(!gIn.value.trim()){ gOut.innerHTML=""; return; }
-  if(!hits.length){ gOut.innerHTML = '<div class="db-count">No matches.</div>'; return; }
-  gOut.innerHTML = hits.map((h,i)=>`
-    <div class="g-row">
-      <div class="g-info"><b>${esc(h.name)}</b><small>${PREF_NAMES[h.pref]} · ${esc(h.sub)}</small></div>
-      <button class="primary" data-g="${i}">${h.kind==="saved" && onRoute(h.id) ? "✓" : "+"}</button>
-    </div>`).join("");
-  gOut.querySelectorAll("button[data-g]").forEach(b=>{
-    b.onclick = ()=>{
-      const h = hits[+b.dataset.g];
-      let id = h.id;
-      if(h.kind==="db"){
-        const p = h.ref;
-        const existing = savedMatch(h.pref, p.n);
-        if(existing) id = existing.id;
-        else { id = uid(); state.places.push({id, pref:h.pref, name:p.n, cat:"Sight", notes:p.d||"", lat:p.la, lng:p.ln}); }
-      }
-      addStop(id);
-      gIn.value=""; gOut.innerHTML=""; gIn.focus();
+let activeCats = new Set();
+function renderLegend(){
+  const el = document.getElementById("cat-legend");
+  el.innerHTML = CATS.map(c=>{
+    const on = activeCats.has(c), col = catColor(c);
+    const st = on ? `background:${col};color:#fff;border:1px solid ${col}` : `background:${col}26;color:${col};border:1px solid ${col}55`;
+    return `<span class="cat cat-sm cat-tog" data-cat="${c}" title="${CAT_META[c].d} — click to filter" style="${st}">${CAT_META[c].i} ${c}</span>`;
+  }).join("");
+  el.querySelectorAll("[data-cat]").forEach(s=>{
+    s.onclick = ()=>{
+      const c = s.dataset.cat;
+      activeCats.has(c) ? activeCats.delete(c) : activeCats.add(c);
+      renderLegend(); renderBrowse();
     };
   });
-};
+}
+const gIn = document.getElementById("global-search");
+const gOut = document.getElementById("global-results");
+const browseSel = document.getElementById("browse-sel");
+function browseItems(){
+  const mode = browseSel.value;
+  const q = gIn.value.trim().toLowerCase();
+  if(mode==="off" && !q && !activeCats.size) return null;
+  const catOK = c => !activeCats.size || activeCats.has(c);
+  const out = [], seen = new Set();
+  for(const p of state.places){
+    if(mode==="offroute" && onRoute(p.id)) continue;
+    if(!catOK(p.cat)) continue;
+    if(q && !(p.name.toLowerCase().includes(q) || (p.notes||"").toLowerCase().includes(q))) continue;
+    out.push({kind:"saved", id:p.id, name:p.name, pref:p.pref, cat:p.cat});
+    seen.add(p.pref+"|"+p.name.toLowerCase());
+  }
+  outer:
+  for(const pref of Object.keys(catalog)){
+    for(const p of catalog[pref]){
+      if(out.length >= 400) break outer;
+      const c = dbCat(p);
+      if(!catOK(c)) continue;
+      if(q && !(p.n.toLowerCase().includes(q) || (p.d && p.d.toLowerCase().includes(q)))) continue;
+      if(!q && mode==="off") continue;       // chips alone only filter your saved places
+      if(seen.has(pref+"|"+p.n.toLowerCase())) continue;
+      out.push({kind:"db", ref:p, name:p.n, pref:+pref, cat:c});
+    }
+  }
+  return out;
+}
+function renderBrowse(){
+  const items = browseItems();
+  if(items===null){ gOut.innerHTML=""; return; }
+  if(!items.length){ gOut.innerHTML = '<div class="db-count">No matches.</div>'; return; }
+  const shown = items.slice(0, 40);
+  let h = `<div class="db-count">${items.length>=400? "400+":items.length.toLocaleString()} match${items.length===1?"":"es"}${items.length>shown.length? ` · showing first ${shown.length} — type to narrow`:""}</div>`;
+  h += shown.map((x,i)=>`
+    <div class="g-row">
+      <div class="g-info"><b>${esc(x.name)}</b><small>${PREF_NAMES[x.pref]}</small></div>
+      ${catChip(x.cat, true)}
+      <button class="primary" data-g="${i}" title="Add to route">${x.kind==="saved" && onRoute(x.id) ? "✓" : "+"}</button>
+    </div>`).join("");
+  gOut.innerHTML = h;
+  gOut.querySelectorAll("button[data-g]").forEach(b=>{
+    b.onclick = ()=>{
+      const x = shown[+b.dataset.g];
+      let id = x.id;
+      if(x.kind==="db"){
+        const p = x.ref;
+        const existing = savedMatch(x.pref, p.n);
+        if(existing) id = existing.id;
+        else { id = uid(); state.places.push({id, pref:x.pref, name:p.n, cat:x.cat, notes:p.d||"", lat:p.la, lng:p.ln}); }
+      }
+      addStop(id);
+      renderBrowse();
+    };
+  });
+}
+renderLegend();
+gIn.oninput = renderBrowse;
+browseSel.onchange = renderBrowse;
 
 // ---- footer actions ----
 document.getElementById("export-btn").onclick = ()=>{
