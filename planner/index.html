@@ -40,8 +40,11 @@
   .leaflet-popup-content{margin:10px 12px;font-size:12.5px}
   .leaflet-popup-content b{font-size:13px}
   .leaflet-popup-content p{margin:5px 0;color:var(--muted);line-height:1.4}
-  #map-holder{display:flex;justify-content:center}
-  #map-holder canvas{max-width:100%;cursor:pointer}
+  .map-card{position:relative;min-width:0;max-width:100%}
+  #map-holder{display:flex;justify-content:center;overflow:auto;max-height:72vh;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;border-radius:8px}
+  #map-holder canvas{cursor:pointer;flex-shrink:0}
+  #ov-zoom{position:absolute;top:44px;left:24px;z-index:5;display:flex;flex-direction:column;gap:4px}
+  #ov-zoom button{width:34px;height:34px;font-size:19px;line-height:1;padding:0;background:var(--chip);border:1px solid var(--line)}
   .legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
   #hover-name{min-height:20px;font-size:14px;font-weight:600;margin-top:8px;text-align:center;color:var(--accent)}
@@ -155,6 +158,10 @@
         </span>
       </div>
       <div id="detail-map"></div>
+    </div>
+    <div id="ov-zoom">
+      <button id="ov-in" title="Zoom in">+</button>
+      <button id="ov-out" title="Zoom out">−</button>
     </div>
     <div id="map-holder"></div>
     <div id="hover-name">&nbsp;</div>
@@ -291,6 +298,7 @@ function showDetail(){
   const pref = selectedPref;
   detailWrap.style.display = "";
   holder.style.display = "none";
+  document.getElementById("ov-zoom").style.display = "none";
   document.getElementById("hover-name").style.display = "none";
   document.querySelector(".legend").style.display = "none";
   document.getElementById("detail-title").textContent = PREF_NAMES[pref];
@@ -400,6 +408,7 @@ function showDetail(){
 function hideDetail(){
   detailWrap.style.display = "none";
   holder.style.display = "";
+  document.getElementById("ov-zoom").style.display = "";
   document.getElementById("hover-name").style.display = "";
   document.querySelector(".legend").style.display = "";
   showDetail._lastPref = null;
@@ -408,6 +417,41 @@ document.getElementById("back-btn").onclick = ()=>{ selectedPref = null; renderA
 
 // ---- map ----
 const holder = document.getElementById("map-holder");
+let overviewZoom = 1;
+function setOvZoom(z, cx, cy){
+  z = Math.round(Math.max(1, Math.min(4, z)) * 100) / 100;
+  if(z === overviewZoom) return;
+  // keep the given (or current) relative center in view after redrawing
+  const rcx = cx !== undefined ? cx : (holder.scrollLeft + holder.clientWidth/2) / Math.max(1, holder.scrollWidth);
+  const rcy = cy !== undefined ? cy : (holder.scrollTop + holder.clientHeight/2) / Math.max(1, holder.scrollHeight);
+  overviewZoom = z;
+  drawMap();
+  requestAnimationFrame(()=>{
+    holder.scrollLeft = rcx * holder.scrollWidth - holder.clientWidth/2;
+    holder.scrollTop  = rcy * holder.scrollHeight - holder.clientHeight/2;
+  });
+}
+document.getElementById("ov-in").onclick  = ()=> setOvZoom(overviewZoom * 1.5);
+document.getElementById("ov-out").onclick = ()=> setOvZoom(overviewZoom / 1.5);
+// two-finger pinch on the overview: apply the scale when the fingers lift
+let ovPinch = null;
+const tDist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+holder.addEventListener("touchstart", e=>{
+  if(e.touches.length === 2){
+    const r = holder.getBoundingClientRect();
+    ovPinch = {
+      d0: tDist(e.touches), d1: tDist(e.touches), z: overviewZoom,
+      cx: ((e.touches[0].clientX + e.touches[1].clientX)/2 - r.left + holder.scrollLeft) / Math.max(1, holder.scrollWidth),
+      cy: ((e.touches[0].clientY + e.touches[1].clientY)/2 - r.top  + holder.scrollTop)  / Math.max(1, holder.scrollHeight)
+    };
+  }
+}, {passive:true});
+holder.addEventListener("touchmove", e=>{
+  if(ovPinch && e.touches.length === 2){ e.preventDefault(); ovPinch.d1 = tDist(e.touches); }
+}, {passive:false});
+holder.addEventListener("touchend", ()=>{
+  if(ovPinch){ setOvZoom(ovPinch.z * ovPinch.d1 / ovPinch.d0, ovPinch.cx, ovPinch.cy); ovPinch = null; }
+});
 function prefColor(code){
   if(code===selectedPref) return "#f0b429";
   const inRoute = state.route.some(r=>{ const p=byId(r.id); return p && p.pref===code; });
@@ -417,8 +461,9 @@ function prefColor(code){
 }
 function drawMap(){
   holder.innerHTML = "";
+  holder.style.justifyContent = overviewZoom > 1 ? "flex-start" : "center";
   new jpmap.japanMap(holder, {
-    width: Math.min(640, holder.clientWidth || 640),
+    width: Math.round(Math.min(640, holder.clientWidth || 640) * overviewZoom),
     movesIslands: true,
     lang: "en",
     showsPrefectureName: false,
@@ -437,19 +482,23 @@ function drawMap(){
     },
     onHoverOut: ()=>{ mapHover=null; document.getElementById("hover-name").innerHTML="&nbsp;"; }
   });
-  // The library resolves the clicked prefecture from the last mousemove, so a tap
-  // or click with no prior move over the canvas selects nothing. Replay the click
-  // position as a mousemove first (capture phase runs before the library's handler).
-  const canvas = holder.querySelector("canvas");
-  if(canvas){
-    canvas.addEventListener("mousedown", (e)=>{
-      const mv = new MouseEvent("mousemove", {bubbles:false, clientX:e.clientX, clientY:e.clientY});
-      Object.defineProperty(mv, "pageX", {value: e.pageX});
-      Object.defineProperty(mv, "pageY", {value: e.pageY});
-      canvas.dispatchEvent(mv);
-    }, true);
-  }
 }
+// jpmap computes the pointer as pageX - offsetLeft, which goes wrong once the
+// holder scrolls (zoomed) or sits in a positioned card. Intercept every pointer
+// event and replay it with coordinates in the frame the library expects; this
+// also makes taps work (the library resolves clicks from the last mousemove).
+let jpmapSynth = false;
+function jpmapCorrect(e){
+  const canvas = holder.querySelector("canvas");
+  if(!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  const mv = new MouseEvent("mousemove", {bubbles:true, clientX:e.clientX, clientY:e.clientY});
+  Object.defineProperty(mv, "pageX", {value: holder.offsetLeft + (e.clientX - rect.left) * (canvas.width / rect.width)});
+  Object.defineProperty(mv, "pageY", {value: holder.offsetTop  + (e.clientY - rect.top)  * (canvas.height / rect.height)});
+  jpmapSynth = true; canvas.dispatchEvent(mv); jpmapSynth = false;
+}
+holder.addEventListener("mousemove", e=>{ if(jpmapSynth) return; e.stopImmediatePropagation(); jpmapCorrect(e); }, true);
+holder.addEventListener("mousedown", e=>{ jpmapCorrect(e); }, true);
 
 // ---- prefecture panel ----
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
