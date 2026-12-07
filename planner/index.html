@@ -148,7 +148,10 @@
         <button id="back-btn">‹ Back to Japan</button>
         <b id="detail-title"></b>
         <span id="detail-count"></span>
-        <button id="simple-btn" style="margin-left:auto" title="Toggle a clean map with only your route stops">Simplified</button>
+        <span style="margin-left:auto;display:flex;gap:6px">
+          <button id="route-only-btn" title="Show only your route's stops on the map">Route only</button>
+          <button id="simple-btn" title="Toggle a clean streets-only basemap">Simplified</button>
+        </span>
       </div>
       <div id="detail-map"></div>
     </div>
@@ -264,7 +267,7 @@ function savedMatch(pref, name){ return placesIn(pref).find(x=>x.name.toLowerCas
 // ---- street-level detail map (Leaflet + OpenStreetMap) ----
 const PREF_CENTERS = {1:[43.06,141.35],2:[40.82,140.74],3:[39.70,141.15],4:[38.27,140.87],5:[39.72,140.10],6:[38.24,140.36],7:[37.75,140.47],8:[36.34,140.45],9:[36.57,139.88],10:[36.39,139.06],11:[35.86,139.65],12:[35.61,140.12],13:[35.69,139.69],14:[35.45,139.64],15:[37.90,139.02],16:[36.70,137.21],17:[36.59,136.63],18:[36.07,136.22],19:[35.66,138.57],20:[36.65,138.18],21:[35.39,136.72],22:[34.98,138.38],23:[35.18,136.91],24:[34.73,136.51],25:[35.00,135.87],26:[35.02,135.76],27:[34.69,135.52],28:[34.69,135.18],29:[34.69,135.83],30:[34.23,135.17],31:[35.50,134.24],32:[35.47,133.05],33:[34.66,133.93],34:[34.40,132.46],35:[34.19,131.47],36:[34.07,134.56],37:[34.34,134.04],38:[33.84,132.77],39:[33.56,133.53],40:[33.59,130.40],41:[33.25,130.30],42:[32.74,129.87],43:[32.80,130.71],44:[33.24,131.61],45:[31.91,131.42],46:[31.56,130.56],47:[26.21,127.68]};
 let lmap = null, markerLayer = null, savedMarkers = {};
-let simpleMode = false, baseDetailed = null, baseSimple = null;
+let simpleMode = false, routeOnly = false, baseDetailed = null, baseSimple = null;
 const detailWrap = document.getElementById("detail-wrap");
 
 function popupHtml(name, desc, pref){
@@ -316,12 +319,16 @@ function showDetail(){
   if(lmap.getZoom() > lmap.getMaxZoom()) lmap.setZoom(lmap.getMaxZoom());
   const sbtn = document.getElementById("simple-btn");
   sbtn.textContent = simpleMode ? "Detailed" : "Simplified";
-  sbtn.onclick = ()=>{ simpleMode = !simpleMode; showDetail(); };
+  sbtn.onclick = ()=>{ simpleMode = !simpleMode; if(simpleMode) routeOnly = true; showDetail(); };
+  const rbtn = document.getElementById("route-only-btn");
+  rbtn.textContent = routeOnly ? "All places" : "Route only";
+  rbtn.style.cssText = routeOnly ? "background:var(--accent);border-color:var(--accent);color:#fff" : "";
+  rbtn.onclick = ()=>{ routeOnly = !routeOnly; showDetail(); };
 
   if(markerLayer){ markerLayer.remove(); }
   markerLayer = L.layerGroup().addTo(lmap);
   savedMarkers = {};
-  if(!simpleMode){
+  if(!routeOnly){
     // database places: small blue dots
     for(const p of cat){
       const m = L.circleMarker([p.la, p.ln], {radius:4, color:"#2f6f8f", weight:1, fillColor:catColor(dbCat(p)), fillOpacity:.6});
@@ -338,7 +345,7 @@ function showDetail(){
       savedMarkers[p.id] = m;
     }
   } else {
-    // simplified: only the route's stops in this prefecture, numbered in route order
+    // route only: just the route's stops in this prefecture, numbered in route order
     let n = 0;
     for(const r of state.route){
       const p = byId(r.id);
