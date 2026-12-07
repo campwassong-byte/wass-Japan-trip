@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15171c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -31,7 +31,7 @@
   @media(max-width:760px){.layout{grid-template-columns:1fr}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
   .card h2{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-  #detail-map{height:500px;border-radius:10px;overflow:hidden;background:#101216}
+  #detail-map{height:500px;border-radius:10px;overflow:hidden;background:#101216;touch-action:none}
   .detail-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
   .detail-head b{font-size:16px}
   .detail-head span{color:var(--muted);font-size:12px}
@@ -299,7 +299,7 @@ function showDetail(){
   document.getElementById("detail-count").textContent =
     `${placesIn(pref).length} saved${cat.length? ` · ${cat.length.toLocaleString()} in database`:""} · zoom in for street level`;
   if(!lmap){
-    lmap = L.map("detail-map", {preferCanvas:true});
+    lmap = L.map("detail-map", {preferCanvas:true, touchZoom:true, tapHold:true, bounceAtZoomLimits:false});
     baseDetailed = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
       maxZoom: 19,
       attribution: 'Tiles &copy; Esri &mdash; Sources: Esri, HERE, OpenStreetMap contributors'
