@@ -47,6 +47,8 @@
   .place-top{display:flex;align-items:center;gap:8px}
   .place-top b{font-size:14px;flex:1}
   .cat{font-size:11px;background:var(--chip);border-radius:20px;padding:2px 9px;white-space:nowrap}
+  .cat-sm{font-size:10px;padding:1px 7px}
+  #cat-legend{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 10px}
   .place p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
   .place .actions{margin-top:8px;display:flex;gap:6px}
   button{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
@@ -133,6 +135,7 @@
 
   <div class="card">
     <h2>Your Route</h2>
+    <div id="cat-legend"></div>
     <input id="global-search" placeholder="Search all locations to add a stop…" autocomplete="off">
     <div id="global-results"></div>
     <div id="route-list"><div class="empty">No stops yet. Open a prefecture and press “+ Route” on a place.</div></div>
@@ -146,7 +149,24 @@
 </div>
 
 <script>
-const CATS = ["Sight","Food","Nature","Culture","Shopping","Stay"];
+// ---- color code ----
+// Days: one hue per trip day, used on day headers, stop numbers and map route lines.
+const DAY_COLORS = ["#e0566e","#f0b429","#4fc1e9","#8cc152","#ac92ec","#ff8a5c","#48cfad","#ec87c0","#5d9cec","#a0d468","#fc6e51","#967adc"];
+const dayColor = d => DAY_COLORS[(d-1) % DAY_COLORS.length];
+// Categories: one color + icon per type of excursion, used on chips and map pins.
+const CAT_META = {
+  Sight:    {c:"#4fa3e0", i:"📍", d:"Sights & landmarks"},
+  Area:     {c:"#d4b13f", i:"🏙️", d:"Areas & neighborhoods"},
+  Food:     {c:"#e8833a", i:"🍜", d:"Food & drink"},
+  Culture:  {c:"#b48ae0", i:"⛩️", d:"Temples, shrines & museums"},
+  Nature:   {c:"#58b368", i:"🌿", d:"Nature & parks"},
+  Shopping: {c:"#e06ca8", i:"🛍️", d:"Shopping"},
+  Stay:     {c:"#8a93a5", i:"🏨", d:"Hotels & stays"},
+  Nightlife:{c:"#c0556a", i:"🍸", d:"Bars & nightlife"}
+};
+const CATS = Object.keys(CAT_META);
+const catColor = c => (CAT_META[c]||{}).c || "#8a93a5";
+const catChip = (c, small) => `<span class="cat${small?" cat-sm":""}" title="${(CAT_META[c]||{}).d||""}" style="background:${catColor(c)}26;color:${catColor(c)};border:1px solid ${catColor(c)}55">${(CAT_META[c]||{}).i||""} ${esc(c)}</span>`;
 const PREF_NAMES = {1:"Hokkaido",2:"Aomori",3:"Iwate",4:"Miyagi",5:"Akita",6:"Yamagata",7:"Fukushima",8:"Ibaraki",9:"Tochigi",10:"Gunma",11:"Saitama",12:"Chiba",13:"Tokyo",14:"Kanagawa",15:"Niigata",16:"Toyama",17:"Ishikawa",18:"Fukui",19:"Yamanashi",20:"Nagano",21:"Gifu",22:"Shizuoka",23:"Aichi",24:"Mie",25:"Shiga",26:"Kyoto",27:"Osaka",28:"Hyogo",29:"Nara",30:"Wakayama",31:"Tottori",32:"Shimane",33:"Okayama",34:"Hiroshima",35:"Yamaguchi",36:"Tokushima",37:"Kagawa",38:"Ehime",39:"Kochi",40:"Fukuoka",41:"Saga",42:"Nagasaki",43:"Kumamoto",44:"Oita",45:"Miyazaki",46:"Kagoshima",47:"Okinawa"};
 
 // ---- state ----
@@ -263,9 +283,9 @@ function showDetail(){
       pop._pdata = {la:p.la, ln:p.ln, desc:p.d, name:p.n};
       m.addTo(markerLayer);
     }
-    // saved places: bigger accent dots on top
+    // saved places: bigger dots on top, colored by category
     for(const p of saved){
-      const m = L.circleMarker([p.lat, p.lng], {radius:7, color:"#fff", weight:1.5, fillColor:"#e05a72", fillOpacity:.95});
+      const m = L.circleMarker([p.lat, p.lng], {radius:7, color:"#fff", weight:1.5, fillColor:catColor(p.cat), fillOpacity:.95});
       const pop = m.bindPopup(()=>popupHtml(p.name, p.notes, pref)).getPopup();
       pop._pdata = {la:p.lat, ln:p.lng, desc:p.notes, name:p.name};
       m.addTo(markerLayer);
@@ -278,7 +298,7 @@ function showDetail(){
       const p = byId(r.id);
       if(!(p && p.pref===pref && p.lat)) continue;
       n++;
-      const ico = L.divIcon({className:"stop-ico", html:String(n), iconSize:[24,24], iconAnchor:[12,12], popupAnchor:[0,-12]});
+      const ico = L.divIcon({className:"", html:`<div class="stop-ico" style="background:${dayColor(r.day)};width:24px;height:24px" title="Day ${r.day}">${n}</div>`, iconSize:[24,24], iconAnchor:[12,12], popupAnchor:[0,-12]});
       const m = L.marker([p.lat, p.lng], {icon:ico});
       const pop = m.bindPopup(()=>popupHtml(p.name, p.notes, pref)).getPopup();
       pop._pdata = {la:p.lat, ln:p.lng, desc:p.notes, name:p.name};
@@ -294,7 +314,7 @@ function showDetail(){
   }
   for(const d in byDayPts){
     if(byDayPts[d].length > 1)
-      L.polyline(byDayPts[d], {color:"#f0b429", weight:2.5, dashArray:"6 5", opacity:.9}).addTo(markerLayer);
+      L.polyline(byDayPts[d], {color:dayColor(+d), weight:2.5, dashArray:"6 5", opacity:.9}).addTo(markerLayer);
   }
   if(showDetail._lastPref !== pref){
     if(saved.length){
@@ -375,7 +395,7 @@ function renderPref(){
   for(const p of list){
     const inRoute = onRoute(p.id);
     html += `<div class="place">
-      <div class="place-top"><b>${esc(p.name)}</b>${p.lat? `<a class="maplink" href="https://www.google.com/maps?q=${p.lat},${p.lng}" target="_blank" rel="noopener">map ↗</a>`:""}<span class="cat">${esc(p.cat)}</span></div>
+      <div class="place-top"><b>${esc(p.name)}</b>${p.lat? `<a class="maplink" href="https://www.google.com/maps?q=${p.lat},${p.lng}" target="_blank" rel="noopener">map ↗</a>`:""}${catChip(p.cat)}</div>
       ${p.notes? `<p>${esc(p.notes)}</p>`:""}
       <div class="actions">
         <button class="primary" data-act="route" data-id="${p.id}">${inRoute? "✓ On route":"+ Route"}</button>
@@ -547,15 +567,16 @@ function renderRoute(){
       let btns = "";
       if(nCoord >= 3) btns += `<button data-opt="${curDay}" title="Reorder this day's stops nearest-first">Nearest first</button>`;
       if(nCoord >= 2) btns += `<button data-amap="${curDay}" title="Open the whole day as multi-stop directions in Apple Maps"> Maps</button>`;
-      html += `<div class="day-head"><b>Day ${curDay}${dayDate(curDay)}</b><small>${prefs}</small>${btns? `<span class="day-btns">${btns}</span>`:""}</div>`;
+      const dc = dayColor(curDay);
+      html += `<div class="day-head" style="border-left:4px solid ${dc};padding-left:8px"><b style="color:${dc}">Day ${curDay}${dayDate(curDay)}</b><small>${prefs}</small>${btns? `<span class="day-btns">${btns}</span>`:""}</div>`;
     }
     n++;
     const dayOpts = Array.from({length:lastDay+1},(_,k)=>k+1)
       .map(d=>`<option value="${d}"${d===e.r.day?" selected":""}>${d}</option>`).join("");
     html += `
     <div class="route-stop">
-      <div class="num">${n}</div>
-      <div class="info" data-focus="${e.p.id}" title="${e.p.lat? "Show on the map":"No coordinates for this place"}"><b>${esc(e.p.name)}</b><small>${PREF_NAMES[e.p.pref]} · ${esc(e.p.cat)}</small></div>
+      <div class="num" style="background:${dayColor(e.r.day)}">${n}</div>
+      <div class="info" data-focus="${e.p.id}" title="${e.p.lat? "Show on the map":"No coordinates for this place"}"><b>${esc(e.p.name)}</b><small>${PREF_NAMES[e.p.pref]}</small> ${catChip(e.p.cat, true)}</div>
       <select class="day-sel" data-i="${e.i}" title="Day">${dayOpts}</select>
       <div class="btns">
         <button data-mv="-1" data-i="${e.i}" title="Move up">▲</button>
@@ -621,6 +642,7 @@ function addStop(id){
   if(!onRoute(id)) state.route.push({id, day: maxDay() || 1});
   save(); renderAll();
 }
+document.getElementById("cat-legend").innerHTML = CATS.map(c=>catChip(c, true)).join("");
 const gIn = document.getElementById("global-search");
 const gOut = document.getElementById("global-results");
 gIn.oninput = ()=>{

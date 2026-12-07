@@ -31,7 +31,7 @@
    "id": "t4",
    "pref": 13,
    "name": "Nakamise Shopping Street",
-   "cat": "Shopping",
+   "cat": "Area",
    "notes": "Traditional lane from Kaminarimon to Senso-ji: snacks, souvenirs, crafts, yukata, fans, sweets.",
    "lat": 35.7119,
    "lng": 139.7965
@@ -108,7 +108,7 @@
    "id": "t13",
    "pref": 13,
    "name": "Omotesando architecture walk",
-   "cat": "Sight",
+   "cat": "Area",
    "notes": "Prada Aoyama (Herzog & de Meuron), Comme des Garcons, SunnyHills (Kengo Kuma), Spiral, Dior (SANAA), Louis Vuitton, Tod's, Omotesando Hills (Ando), Gyre. Free from the street.",
    "lat": 35.6671,
    "lng": 139.7087
@@ -179,7 +179,7 @@
    "id": "t22",
    "pref": 13,
    "name": "Cat Street",
-   "cat": "Shopping",
+   "cat": "Area",
    "notes": "Quiet car-free boutique street; walk it south toward Shibuya.",
    "lat": 35.6659,
    "lng": 139.7049
@@ -211,7 +211,7 @@
    "id": "t26",
    "pref": 13,
    "name": "Shibuya Crossing",
-   "cat": "Sight",
+   "cat": "Area",
    "notes": "The famous crossing and Hachiko statue. Best at dusk; Shibuya Sky above.",
    "lat": 35.6595,
    "lng": 139.7005
@@ -245,14 +245,14 @@
    "id": "t30",
    "pref": 13,
    "name": "Bar Centifolia",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "Dec 20 from 8:30pm, walk-ins only. 6F, 1-6-5 Azabujuban. Cocktails Y4,000-6,000 + Y1,000 cover. Closed Wed."
   },
   {
    "id": "t31",
    "pref": 13,
    "name": "Bar Martha",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "Listening bar in Ebisu: records, low voices, no photos, cover charge. 1-22-23 Ebisu. Check hours.",
    "lat": 35.646161,
    "lng": 139.713496
@@ -261,7 +261,7 @@
    "id": "t32",
    "pref": 13,
    "name": "DJ Bar Bridge",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "DJ bar, Park Side Kyudou Bldg 10F, 1-25-6 Shibuya, by Hachiko exit. Check their Instagram for Dec 20.",
    "lat": 35.65959,
    "lng": 139.701532
@@ -360,7 +360,7 @@
    "id": "t43",
    "pref": 13,
    "name": "teamLab Planets",
-   "cat": "Sight",
+   "cat": "Culture",
    "notes": "BOOKED: Dec 21, 9:30-10am entry. 6-1-16 Toyosu. Barefoot, knee-deep water - wear roll-up trousers. ~1.5h.",
    "lat": 35.6489,
    "lng": 139.7889
@@ -378,7 +378,7 @@
    "id": "t45",
    "pref": 13,
    "name": "Kappabashi Kitchen Street",
-   "cat": "Shopping",
+   "cat": "Area",
    "notes": "Kitchen knives, ceramics, lacquerware, ~10am-5pm. Mostly closed weekends - Monday Dec 21 is the only chance. Cash.",
    "lat": 35.7139,
    "lng": 139.7886
@@ -412,7 +412,7 @@
    "id": "t49",
    "pref": 13,
    "name": "Akihabara Electric Town",
-   "cat": "Shopping",
+   "cat": "Area",
    "notes": "Electronics, retro games, anime, arcades. Cut first if time runs short.",
    "lat": 35.7022,
    "lng": 139.7714
@@ -478,7 +478,7 @@
    "id": "t57",
    "pref": 13,
    "name": "Art Aquarium Museum GINZA",
-   "cat": "Sight",
+   "cat": "Culture",
    "notes": "Illuminated goldfish tanks, 9F Mitsukoshi New Bldg. 10am-7pm, last entry 6pm, Y2,500 online. Final Ginza show - leaves Jan 6 2027."
   },
   {
@@ -600,7 +600,7 @@
    "id": "t73",
    "pref": 13,
    "name": "Shimokitazawa vintage streets",
-   "cat": "Shopping",
+   "cat": "Area",
    "notes": "Vintage shopping district, 5 min by train from Shibuya.",
    "lat": 35.6613,
    "lng": 139.6682
@@ -680,7 +680,7 @@
    "id": "t83",
    "pref": 13,
    "name": "Extinct Media Museum",
-   "cat": "Sight",
+   "cat": "Culture",
    "notes": "Retro tech museum, Otemachi.",
    "lat": 35.689613,
    "lng": 139.767861
@@ -796,7 +796,7 @@
    "id": "t97",
    "pref": 13,
    "name": "Tokyo National Museum",
-   "cat": "Sight",
+   "cat": "Culture",
    "notes": "Go Dec 18-21; limited galleries Dec 22-25, closed Dec 26-31.",
    "lat": 35.7188,
    "lng": 139.7765
@@ -805,7 +805,7 @@
    "id": "t98",
    "pref": 13,
    "name": "Okachimachi jewellery district",
-   "cat": "Shopping",
+   "cat": "Area",
    "notes": "Jewellery shopping area near Ueno.",
    "lat": 35.706953,
    "lng": 139.77463
@@ -841,7 +841,7 @@
    "id": "t102",
    "pref": 13,
    "name": "teamLab Borderless",
-   "cat": "Sight",
+   "cat": "Culture",
    "notes": "In Azabudai, near The Okura (Planets is the booked one, in Toyosu).",
    "lat": 35.6605,
    "lng": 139.7416
@@ -859,7 +859,7 @@
    "id": "t104",
    "pref": 13,
    "name": "Bar BenFiddich",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "Famous Shinjuku cocktail bar.",
    "lat": 35.689499,
    "lng": 139.696595
@@ -936,7 +936,7 @@
    "id": "t113",
    "pref": 27,
    "name": "Dotonbori",
-   "cat": "Food",
+   "cat": "Area",
    "notes": "Neon canal district within walking distance of the hotel.",
    "lat": 34.6687,
    "lng": 135.5013
@@ -979,7 +979,7 @@
    "id": "t118",
    "pref": 26,
    "name": "Sannenzaka",
-   "cat": "Sight",
+   "cat": "Area",
    "notes": "Stone-stepped lane of old wooden shops; many close 5-6pm.",
    "lat": 34.9966,
    "lng": 135.7819
@@ -988,7 +988,7 @@
    "id": "t119",
    "pref": 26,
    "name": "Ninenzaka",
-   "cat": "Sight",
+   "cat": "Area",
    "notes": "Stone-stepped lane below Sannenzaka.",
    "lat": 34.9977,
    "lng": 135.781
@@ -1006,7 +1006,7 @@
    "id": "t121",
    "pref": 26,
    "name": "Gion (Hanamikoji)",
-   "cat": "Sight",
+   "cat": "Area",
    "notes": "Teahouse streets; then Shirakawa and Tatsumi Bridge at dusk as lanterns come on.",
    "lat": 35.0023,
    "lng": 135.7751
@@ -1184,7 +1184,7 @@
    "id": "t141",
    "pref": 26,
    "name": "Lacquer class (Akagane Resort)",
-   "cat": "Sight",
+   "cat": "Culture",
    "notes": "BOOKED: Dec 28, 3-5pm. Akagane Resort Kyoto Higashiyama 1925, 400-1 Kinencho.",
    "lat": 34.9918,
    "lng": 135.773
@@ -1414,21 +1414,21 @@
    "id": "t167",
    "pref": 26,
    "name": "Cigar Bar Sui",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "Gion bar."
   },
   {
    "id": "t168",
    "pref": 26,
    "name": "Bar & Design Shimon",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "Gion bar."
   },
   {
    "id": "t169",
    "pref": 26,
    "name": "CICON Rooftop Bar",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "Kiyomizu-Gojo; open in winter.",
    "lat": 34.994943,
    "lng": 135.774173
@@ -1437,35 +1437,35 @@
    "id": "t170",
    "pref": 26,
    "name": "Ginza Music Bar Kyoto",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "Kiyamachi; closed Mondays."
   },
   {
    "id": "t171",
    "pref": 26,
    "name": "Good Morning Record Bar",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "Kawaramachi record bar."
   },
   {
    "id": "t172",
    "pref": 26,
    "name": "Record Sakaba Beatle Momo",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "Vinyl bar, Kiyamachi."
   },
   {
    "id": "t173",
    "pref": 26,
    "name": "Bar Cavalier",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "Kiyamachi bar."
   },
   {
    "id": "t174",
    "pref": 26,
    "name": "Cafe/Bar OIL",
-   "cat": "Food",
+   "cat": "Nightlife",
    "notes": "6F, half a block south of Sanjo."
   },
   {
@@ -1504,7 +1504,7 @@
    "id": "t179",
    "pref": 14,
    "name": "Hakone Open-Air Museum",
-   "cat": "Sight",
+   "cat": "Culture",
    "notes": "Dec 30 late morning: 120+ sculptures in hillside gardens + Picasso Pavilion. 9am-5pm, Y1,800 online. Dress warm; ~1.5-2h.",
    "lat": 35.2444,
    "lng": 139.0506
