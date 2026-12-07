@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Japan Trip Planner</title>
 <script src="../dist/jpmap.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
   :root{
     color-scheme: dark;
@@ -28,11 +28,11 @@
   .detail-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
   .detail-head b{font-size:16px}
   .detail-head span{color:var(--muted);font-size:12px}
-  .maplibregl-popup-content{background:var(--panel);color:var(--ink);font:inherit;font-size:12.5px;padding:10px 12px;border-radius:8px;max-width:240px}
-  .maplibregl-popup-tip{border-top-color:var(--panel) !important;border-bottom-color:var(--panel) !important}
-  .maplibregl-popup-content b{font-size:13px}
-  .maplibregl-popup-content p{margin:5px 0;color:var(--muted);line-height:1.4}
-  .maplibregl-popup-close-button{color:var(--muted);font-size:16px}
+  .leaflet-container{font:inherit}
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--ink)}
+  .leaflet-popup-content{margin:10px 12px;font-size:12.5px}
+  .leaflet-popup-content b{font-size:13px}
+  .leaflet-popup-content p{margin:5px 0;color:var(--muted);line-height:1.4}
   #map-holder{display:flex;justify-content:center}
   #map-holder canvas{max-width:100%;cursor:pointer}
   .legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
@@ -218,74 +218,24 @@ function savedMatch(pref, name){ return placesIn(pref).find(x=>x.name.toLowerCas
 
 // ---- street-level detail map (Leaflet + OpenStreetMap) ----
 const PREF_CENTERS = {1:[43.06,141.35],2:[40.82,140.74],3:[39.70,141.15],4:[38.27,140.87],5:[39.72,140.10],6:[38.24,140.36],7:[37.75,140.47],8:[36.34,140.45],9:[36.57,139.88],10:[36.39,139.06],11:[35.86,139.65],12:[35.61,140.12],13:[35.69,139.69],14:[35.45,139.64],15:[37.90,139.02],16:[36.70,137.21],17:[36.59,136.63],18:[36.07,136.22],19:[35.66,138.57],20:[36.65,138.18],21:[35.39,136.72],22:[34.98,138.38],23:[35.18,136.91],24:[34.73,136.51],25:[35.00,135.87],26:[35.02,135.76],27:[34.69,135.52],28:[34.69,135.18],29:[34.69,135.83],30:[34.23,135.17],31:[35.50,134.24],32:[35.47,133.05],33:[34.66,133.93],34:[34.40,132.46],35:[34.19,131.47],36:[34.07,134.56],37:[34.34,134.04],38:[33.84,132.77],39:[33.56,133.53],40:[33.59,130.40],41:[33.25,130.30],42:[32.74,129.87],43:[32.80,130.71],44:[33.24,131.61],45:[31.91,131.42],46:[31.56,130.56],47:[26.21,127.68]};
-let lmap = null, lmapReady = false, curPopup = null;
+let lmap = null, markerLayer = null;
 const detailWrap = document.getElementById("detail-wrap");
-const FC = f => ({type:"FeatureCollection", features:f});
 
 function popupHtml(name, desc, pref){
   const saved = savedMatch(pref, name);
   return `<b>${esc(name)}</b>${desc? `<p>${esc(desc)}</p>`:""}
     <button class="primary" data-pop-name="${esc(name)}">${saved? (onRoute(saved.id)? "✓ On route" : "+ Route") : "+ Save & route"}</button>`;
 }
-function openPlacePopup(lngLat, name, desc){
-  if(curPopup) curPopup.remove();
-  curPopup = new maplibregl.Popup({offset:10}).setLngLat(lngLat).setHTML(popupHtml(name, desc, selectedPref)).addTo(lmap);
-  const btn = curPopup.getElement().querySelector("button[data-pop-name]");
-  if(btn) btn.onclick = ()=>{
-    let p = savedMatch(selectedPref, name);
-    if(!p){ p = {id:uid(), pref:selectedPref, name, cat:"Sight", notes:desc||"", lat:lngLat[1], lng:lngLat[0]}; state.places.push(p); }
+function wirePopup(e){
+  const d = e.popup._pdata || {};
+  const btn = e.popup.getElement().querySelector("button[data-pop-name]");
+  if(!btn) return;
+  btn.onclick = ()=>{
+    let p = savedMatch(selectedPref, d.name);
+    if(!p){ p = {id:uid(), pref:selectedPref, name:d.name, cat:"Sight", notes:d.desc||"", lat:d.la, lng:d.ln}; state.places.push(p); }
     addStop(p.id);
-    curPopup.remove();
+    lmap.closePopup();
   };
-}
-function initDetailMap(){
-  lmap = new maplibregl.Map({
-    container: "detail-map",
-    style: "https://tiles.openfreemap.org/styles/bright",
-    center: [139.69, 35.69], zoom: 9
-  });
-  lmap.addControl(new maplibregl.NavigationControl({showCompass:false}));
-  lmap.on("style.load", ()=>{
-    // force every label to its English name where one exists
-    for(const lay of lmap.getStyle().layers){
-      if(lay.type === "symbol" && lay.layout && lay.layout["text-field"]){
-        lmap.setLayoutProperty(lay.id, "text-field",
-          ["coalesce", ["get","name:en"], ["get","name_en"], ["get","name:latin"], ["get","name"]]);
-      }
-    }
-    lmap.addSource("routeline", {type:"geojson", data:FC([])});
-    lmap.addLayer({id:"route-line", type:"line", source:"routeline",
-      paint:{"line-color":"#f0b429","line-width":2.5,"line-dasharray":[2,2],"line-opacity":.9}});
-    lmap.addSource("db", {type:"geojson", data:FC([])});
-    lmap.addLayer({id:"db-pts", type:"circle", source:"db",
-      paint:{"circle-radius":4,"circle-color":"#5aa3c7","circle-opacity":.6,"circle-stroke-width":1,"circle-stroke-color":"#2f6f8f"}});
-    lmap.addSource("saved", {type:"geojson", data:FC([])});
-    lmap.addLayer({id:"saved-pts", type:"circle", source:"saved",
-      paint:{"circle-radius":7,"circle-color":"#e05a72","circle-stroke-width":1.5,"circle-stroke-color":"#ffffff"}});
-    for(const id of ["db-pts","saved-pts"]){
-      lmap.on("click", id, e=>{
-        const f = e.features[0];
-        openPlacePopup(f.geometry.coordinates, f.properties.name, f.properties.desc || "");
-      });
-      lmap.on("mouseenter", id, ()=>{ lmap.getCanvas().style.cursor = "pointer"; });
-      lmap.on("mouseleave", id, ()=>{ lmap.getCanvas().style.cursor = ""; });
-    }
-    lmapReady = true;
-    refreshDetailData();
-  });
-}
-function refreshDetailData(){
-  if(!lmapReady || !selectedPref) return;
-  const pref = selectedPref;
-  lmap.getSource("db").setData(FC(catalogIn(pref).map(p=>({
-    type:"Feature", geometry:{type:"Point", coordinates:[p.ln, p.la]},
-    properties:{name:p.n, desc:p.d||""}}))));
-  lmap.getSource("saved").setData(FC(placesIn(pref).filter(p=>p.lat).map(p=>({
-    type:"Feature", geometry:{type:"Point", coordinates:[p.lng, p.lat]},
-    properties:{name:p.name, desc:p.notes||""}}))));
-  const stops = state.route.map(r=>byId(r.id)).filter(p=>p && p.pref===pref && p.lat);
-  lmap.getSource("routeline").setData(FC(stops.length>1 ? [{
-    type:"Feature", geometry:{type:"LineString", coordinates:stops.map(p=>[p.lng,p.lat])}, properties:{}}] : []));
 }
 function showDetail(){
   const pref = selectedPref;
@@ -298,19 +248,44 @@ function showDetail(){
   const cat = catalogIn(pref);
   document.getElementById("detail-count").textContent =
     `${placesIn(pref).length} saved${cat.length? ` · ${cat.length.toLocaleString()} in database`:""} · zoom in for street level`;
-  if(!lmap) initDetailMap();
+  if(!lmap){
+    lmap = L.map("detail-map", {preferCanvas:true});
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri &mdash; Sources: Esri, HERE, OpenStreetMap contributors'
+    }).addTo(lmap);
+    lmap.on("popupopen", wirePopup);
+  }
+  if(markerLayer){ markerLayer.remove(); }
+  markerLayer = L.layerGroup().addTo(lmap);
+  // database places: small blue dots
+  for(const p of cat){
+    const m = L.circleMarker([p.la, p.ln], {radius:4, color:"#2f6f8f", weight:1, fillColor:"#5aa3c7", fillOpacity:.6});
+    const pop = m.bindPopup(()=>popupHtml(p.n, p.d, pref)).getPopup();
+    pop._pdata = {la:p.la, ln:p.ln, desc:p.d, name:p.n};
+    m.addTo(markerLayer);
+  }
+  // saved places: bigger accent dots on top
+  for(const p of saved){
+    const m = L.circleMarker([p.lat, p.lng], {radius:7, color:"#fff", weight:1.5, fillColor:"#e05a72", fillOpacity:.95});
+    const pop = m.bindPopup(()=>popupHtml(p.name, p.notes, pref)).getPopup();
+    pop._pdata = {la:p.lat, ln:p.lng, desc:p.notes, name:p.name};
+    m.addTo(markerLayer);
+  }
+  // route line through in-prefecture stops that have coordinates
+  const stops = state.route.map(r=>byId(r.id)).filter(p=>p && p.pref===pref && p.lat);
+  if(stops.length > 1){
+    L.polyline(stops.map(p=>[p.lat,p.lng]), {color:"#f0b429", weight:2.5, dashArray:"6 5", opacity:.9}).addTo(markerLayer);
+  }
   if(showDetail._lastPref !== pref){
     if(saved.length){
-      const b = new maplibregl.LngLatBounds();
-      saved.forEach(p=>b.extend([p.lng, p.lat]));
-      lmap.fitBounds(b, {padding:60, maxZoom:14, animate:false});
+      lmap.fitBounds(L.latLngBounds(saved.map(p=>[p.lat,p.lng])).pad(0.3), {maxZoom: 14});
     } else {
-      lmap.jumpTo({center:[PREF_CENTERS[pref][1], PREF_CENTERS[pref][0]], zoom: pref===1 ? 6.5 : pref===13 ? 10 : 9});
+      lmap.setView(PREF_CENTERS[pref], pref===1 ? 7 : pref===13 ? 10 : 9);
     }
   }
   showDetail._lastPref = pref;
-  refreshDetailData();
-  setTimeout(()=>lmap.resize(), 50);
+  setTimeout(()=>lmap.invalidateSize(), 50);
 }
 function hideDetail(){
   detailWrap.style.display = "none";
