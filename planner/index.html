@@ -148,7 +148,8 @@
         <button id="back-btn">‹ Back to Japan</button>
         <b id="detail-title"></b>
         <span id="detail-count"></span>
-        <span style="margin-left:auto;display:flex;gap:6px">
+        <span style="margin-left:auto;display:flex;gap:6px;align-items:center">
+          <select id="day-filter" style="width:auto;padding:4px 6px;font-size:12px" title="Show one day's route"></select>
           <button id="route-only-btn" title="Show only your route's stops on the map">Route only</button>
           <button id="simple-btn" title="Toggle a clean streets-only basemap">Simplified</button>
         </span>
@@ -267,7 +268,7 @@ function savedMatch(pref, name){ return placesIn(pref).find(x=>x.name.toLowerCas
 // ---- street-level detail map (Leaflet + OpenStreetMap) ----
 const PREF_CENTERS = {1:[43.06,141.35],2:[40.82,140.74],3:[39.70,141.15],4:[38.27,140.87],5:[39.72,140.10],6:[38.24,140.36],7:[37.75,140.47],8:[36.34,140.45],9:[36.57,139.88],10:[36.39,139.06],11:[35.86,139.65],12:[35.61,140.12],13:[35.69,139.69],14:[35.45,139.64],15:[37.90,139.02],16:[36.70,137.21],17:[36.59,136.63],18:[36.07,136.22],19:[35.66,138.57],20:[36.65,138.18],21:[35.39,136.72],22:[34.98,138.38],23:[35.18,136.91],24:[34.73,136.51],25:[35.00,135.87],26:[35.02,135.76],27:[34.69,135.52],28:[34.69,135.18],29:[34.69,135.83],30:[34.23,135.17],31:[35.50,134.24],32:[35.47,133.05],33:[34.66,133.93],34:[34.40,132.46],35:[34.19,131.47],36:[34.07,134.56],37:[34.34,134.04],38:[33.84,132.77],39:[33.56,133.53],40:[33.59,130.40],41:[33.25,130.30],42:[32.74,129.87],43:[32.80,130.71],44:[33.24,131.61],45:[31.91,131.42],46:[31.56,130.56],47:[26.21,127.68]};
 let lmap = null, markerLayer = null, savedMarkers = {};
-let simpleMode = false, routeOnly = false, baseDetailed = null, baseSimple = null;
+let simpleMode = false, routeOnly = false, mapDay = 0, baseDetailed = null, baseSimple = null;
 const detailWrap = document.getElementById("detail-wrap");
 
 function popupHtml(name, desc, pref){
@@ -324,6 +325,22 @@ function showDetail(){
   rbtn.textContent = routeOnly ? "All places" : "Route only";
   rbtn.style.cssText = routeOnly ? "background:var(--accent);border-color:var(--accent);color:#fff" : "";
   rbtn.onclick = ()=>{ routeOnly = !routeOnly; showDetail(); };
+  // day filter: show a single day's stops and line
+  const dsel = document.getElementById("day-filter");
+  const prefDays = [...new Set(state.route.filter(r=>{ const p=byId(r.id); return p && p.pref===pref && p.lat; }).map(r=>r.day))].sort((a,b)=>a-b);
+  if(mapDay && !prefDays.includes(mapDay)) mapDay = 0;
+  dsel.innerHTML = `<option value="0">All days</option>` + prefDays.map(d=>`<option value="${d}">Day ${d}</option>`).join("");
+  dsel.value = String(mapDay);
+  dsel.style.borderColor = mapDay ? dayColor(mapDay) : "";
+  dsel.style.color = mapDay ? dayColor(mapDay) : "";
+  dsel.onchange = ()=>{
+    mapDay = +dsel.value;
+    showDetail();
+    if(mapDay){
+      const pts = state.route.filter(r=>r.day===mapDay).map(r=>byId(r.id)).filter(p=>p && p.pref===pref && p.lat);
+      if(pts.length) lmap.fitBounds(L.latLngBounds(pts.map(p=>[p.lat,p.lng])).pad(0.25));
+    }
+  };
 
   if(markerLayer){ markerLayer.remove(); }
   markerLayer = L.layerGroup().addTo(lmap);
@@ -350,6 +367,7 @@ function showDetail(){
     for(const r of state.route){
       const p = byId(r.id);
       if(!(p && p.pref===pref && p.lat)) continue;
+      if(mapDay && r.day !== mapDay) continue;
       n++;
       const ico = L.divIcon({className:"", html:`<div class="stop-ico" style="background:${dayColor(r.day)};width:24px;height:24px" title="Day ${r.day}">${n}</div>`, iconSize:[24,24], iconAnchor:[12,12], popupAnchor:[0,-12]});
       const m = L.marker([p.lat, p.lng], {icon:ico});
@@ -363,7 +381,7 @@ function showDetail(){
   const byDayPts = {};
   for(const r of state.route){
     const p = byId(r.id);
-    if(p && p.pref===pref && p.lat) (byDayPts[r.day] = byDayPts[r.day]||[]).push([p.lat,p.lng]);
+    if(p && p.pref===pref && p.lat && (!mapDay || r.day===mapDay)) (byDayPts[r.day] = byDayPts[r.day]||[]).push([p.lat,p.lng]);
   }
   for(const d in byDayPts){
     if(byDayPts[d].length > 1)
