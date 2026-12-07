@@ -1,0 +1,1747 @@
+{
+ "title": "Wassong Family Japan 2026",
+ "start": "2026-12-19",
+ "places": [
+  {
+   "id": "t1",
+   "pref": 13,
+   "name": "The Okura Tokyo",
+   "cat": "Stay",
+   "notes": "Trip hotel Dec 19-22. Welcome Package at check-in: train tickets, vouchers, IC cards.",
+   "lat": 35.6668,
+   "lng": 139.7447
+  },
+  {
+   "id": "t2",
+   "pref": 13,
+   "name": "sushinigiritokyo (private sushi club)",
+   "cat": "Food",
+   "notes": "Dec 19, 6:30pm dinner. They send the address on the day."
+  },
+  {
+   "id": "t3",
+   "pref": 13,
+   "name": "Senso-ji Temple",
+   "cat": "Culture",
+   "notes": "Tokyo's oldest temple (7th c.), Asakusa: Kaminarimon gate, giant red lantern, main hall, pagoda. On the Dec 19 private tour.",
+   "lat": 35.7148,
+   "lng": 139.7967
+  },
+  {
+   "id": "t4",
+   "pref": 13,
+   "name": "Nakamise Shopping Street",
+   "cat": "Shopping",
+   "notes": "Traditional lane from Kaminarimon to Senso-ji: snacks, souvenirs, crafts, yukata, fans, sweets.",
+   "lat": 35.7119,
+   "lng": 139.7965
+  },
+  {
+   "id": "t5",
+   "pref": 13,
+   "name": "Meiji Shrine",
+   "cat": "Culture",
+   "notes": "Major Shinto shrine in a large forest; wooden torii, gravel paths. Go early; New Year crowds from Dec 31.",
+   "lat": 35.6764,
+   "lng": 139.6993
+  },
+  {
+   "id": "t6",
+   "pref": 13,
+   "name": "Imperial Palace East Gardens",
+   "cat": "Nature",
+   "notes": "Free, 9am-4pm. Stone walls of Edo Castle. Enter at Ote-mon gate. Dec 20, first stop.",
+   "lat": 35.6864,
+   "lng": 139.7563
+  },
+  {
+   "id": "t7",
+   "pref": 13,
+   "name": "Nijubashi Bridge view",
+   "cat": "Sight",
+   "notes": "Classic view across the palace moat, ~10 min walk from the East Gardens.",
+   "lat": 35.6795,
+   "lng": 139.754
+  },
+  {
+   "id": "t8",
+   "pref": 13,
+   "name": "Daruma Jeans",
+   "cat": "Shopping",
+   "notes": "Custom Japanese denim, 9am-7pm. Allow ~1h if you customise. Harajuku, by the station.",
+   "lat": 35.669881,
+   "lng": 139.703131
+  },
+  {
+   "id": "t9",
+   "pref": 13,
+   "name": "Nuir Vintage",
+   "cat": "Shopping",
+   "notes": "Designer vintage, 11am-9pm. 2 min from Daruma Jeans."
+  },
+  {
+   "id": "t10",
+   "pref": 13,
+   "name": "Brand Collect Harajuku",
+   "cat": "Shopping",
+   "notes": "Designer resale, 11am-8pm."
+  },
+  {
+   "id": "t11",
+   "pref": 13,
+   "name": "BerBerJin",
+   "cat": "Shopping",
+   "notes": "Vintage American denim, noon-7pm.",
+   "lat": 35.669365,
+   "lng": 139.708358
+  },
+  {
+   "id": "t12",
+   "pref": 13,
+   "name": "Momotaro Jeans Aoyama",
+   "cat": "Shopping",
+   "notes": "PRIORITY: main Momotaro stop. 2F Ao Bldg, 3-11-7 Kita-Aoyama, 11am-8pm. Go ~noon before the queue; ask about hemming.",
+   "lat": 35.6646,
+   "lng": 139.7128
+  },
+  {
+   "id": "t13",
+   "pref": 13,
+   "name": "Omotesando architecture walk",
+   "cat": "Sight",
+   "notes": "Prada Aoyama (Herzog & de Meuron), Comme des Garcons, SunnyHills (Kengo Kuma), Spiral, Dior (SANAA), Louis Vuitton, Tod's, Omotesando Hills (Ando), Gyre. Free from the street.",
+   "lat": 35.6671,
+   "lng": 139.7087
+  },
+  {
+   "id": "t14",
+   "pref": 13,
+   "name": "QOO Vintage",
+   "cat": "Shopping",
+   "notes": "Vintage luxury bags, 11:30am-8pm, Omotesando.",
+   "lat": 35.666885,
+   "lng": 139.710514
+  },
+  {
+   "id": "t15",
+   "pref": 13,
+   "name": "Amore Vintage",
+   "cat": "Shopping",
+   "notes": "Vintage Chanel, 10am-9pm, next door to QOO.",
+   "lat": 35.665197,
+   "lng": 139.707172
+  },
+  {
+   "id": "t16",
+   "pref": 13,
+   "name": "Mame Kurogouchi",
+   "cat": "Shopping",
+   "notes": "The designer's own shop, 1pm-8pm. Entrance behind the grey wall."
+  },
+  {
+   "id": "t17",
+   "pref": 13,
+   "name": "Amam Dacotan Omotesando",
+   "cat": "Food",
+   "notes": "Bakery for lunch; expect a line."
+  },
+  {
+   "id": "t18",
+   "pref": 13,
+   "name": "The Matcha Tokyo Harajuku",
+   "cat": "Food",
+   "notes": "Matcha flagship, 1 min from JR Harajuku."
+  },
+  {
+   "id": "t19",
+   "pref": 13,
+   "name": "Onitsuka Tiger Omotesando",
+   "cat": "Shopping",
+   "notes": "Flagship store, 11am-8pm.",
+   "lat": 35.668324,
+   "lng": 139.707863
+  },
+  {
+   "id": "t20",
+   "pref": 13,
+   "name": "Kindal Omotesando",
+   "cat": "Shopping",
+   "notes": "Designer resale, 3F above the Lawson, 11am-8pm."
+  },
+  {
+   "id": "t21",
+   "pref": 13,
+   "name": "Solakzade",
+   "cat": "Shopping",
+   "notes": "Vintage eyewear, personal fitting 45-60 min, opens 2pm. Book on WhatsApp."
+  },
+  {
+   "id": "t22",
+   "pref": 13,
+   "name": "Cat Street",
+   "cat": "Shopping",
+   "notes": "Quiet car-free boutique street; walk it south toward Shibuya.",
+   "lat": 35.6659,
+   "lng": 139.7049
+  },
+  {
+   "id": "t23",
+   "pref": 13,
+   "name": "RAGTAG Harajuku",
+   "cat": "Shopping",
+   "notes": "Designer resale on Cat Street, 11am-8pm.",
+   "lat": 35.665756,
+   "lng": 139.7052
+  },
+  {
+   "id": "t24",
+   "pref": 13,
+   "name": "Levi's Harajuku",
+   "cat": "Shopping",
+   "notes": "Japan-made denim, 11am-7pm. Custom takes ~5 days, so buy off the rack."
+  },
+  {
+   "id": "t25",
+   "pref": 13,
+   "name": "Kenscratch",
+   "cat": "Shopping",
+   "notes": "Handmade jewellery, noon-6:50pm."
+  },
+  {
+   "id": "t26",
+   "pref": 13,
+   "name": "Shibuya Crossing",
+   "cat": "Sight",
+   "notes": "The famous crossing and Hachiko statue. Best at dusk; Shibuya Sky above.",
+   "lat": 35.6595,
+   "lng": 139.7005
+  },
+  {
+   "id": "t27",
+   "pref": 13,
+   "name": "Tsutaya T-Site Daikanyama",
+   "cat": "Shopping",
+   "notes": "Bookstore complex known for architecture, design and art books. Cut first if time runs short.",
+   "lat": 35.6504,
+   "lng": 139.6997
+  },
+  {
+   "id": "t28",
+   "pref": 13,
+   "name": "Hillside Terrace",
+   "cat": "Sight",
+   "notes": "Fumihiko Maki's low-rise complex of shops and galleries, 3 min from T-Site.",
+   "lat": 35.6494,
+   "lng": 139.703
+  },
+  {
+   "id": "t29",
+   "pref": 13,
+   "name": "Hideki Ramen Cooking Studio",
+   "cat": "Food",
+   "notes": "BOOKED: private ramen class Dec 20, 5-7:30pm (this is dinner). 6-15-3 Minamishinagawa. Booking 9p4584, +81 80-1059-2533."
+  },
+  {
+   "id": "t30",
+   "pref": 13,
+   "name": "Bar Centifolia",
+   "cat": "Food",
+   "notes": "Dec 20 from 8:30pm, walk-ins only. 6F, 1-6-5 Azabujuban. Cocktails Y4,000-6,000 + Y1,000 cover. Closed Wed."
+  },
+  {
+   "id": "t31",
+   "pref": 13,
+   "name": "Bar Martha",
+   "cat": "Food",
+   "notes": "Listening bar in Ebisu: records, low voices, no photos, cover charge. 1-22-23 Ebisu. Check hours.",
+   "lat": 35.646161,
+   "lng": 139.713496
+  },
+  {
+   "id": "t32",
+   "pref": 13,
+   "name": "DJ Bar Bridge",
+   "cat": "Food",
+   "notes": "DJ bar, Park Side Kyudou Bldg 10F, 1-25-6 Shibuya, by Hachiko exit. Check their Instagram for Dec 20.",
+   "lat": 35.65959,
+   "lng": 139.701532
+  },
+  {
+   "id": "t33",
+   "pref": 13,
+   "name": "Tsukiji Outer Market",
+   "cat": "Food",
+   "notes": "Breakfast Dec 21 ~7:45am: sushi, tamagoyaki, grilled seafood. Bring cash; eat in front of the stall.",
+   "lat": 35.6654,
+   "lng": 139.7707
+  },
+  {
+   "id": "t34",
+   "pref": 13,
+   "name": "Matcha Stand Maruni",
+   "cat": "Food",
+   "notes": "Matcha drinks, in Tsukiji market.",
+   "lat": 35.665158,
+   "lng": 139.771074
+  },
+  {
+   "id": "t35",
+   "pref": 13,
+   "name": "Kitsuneya",
+   "cat": "Food",
+   "notes": "Beef and offal rice bowls at a workers' counter, Tsukiji.",
+   "lat": 35.665727,
+   "lng": 139.769835
+  },
+  {
+   "id": "t36",
+   "pref": 13,
+   "name": "Tsukiji Masa",
+   "cat": "Food",
+   "notes": "Fish burger down a narrow alley, Tsukiji.",
+   "lat": 35.665288,
+   "lng": 139.770178
+  },
+  {
+   "id": "t37",
+   "pref": 13,
+   "name": "Tsukiji Koromo Sushi",
+   "cat": "Food",
+   "notes": "9-seat counter on Harumi-dori.",
+   "lat": 35.665849,
+   "lng": 139.771027
+  },
+  {
+   "id": "t38",
+   "pref": 13,
+   "name": "Tsukiji Uogashi",
+   "cat": "Food",
+   "notes": "Quieter 3rd-floor breakfast above the market.",
+   "lat": 35.663883,
+   "lng": 139.770773
+  },
+  {
+   "id": "t39",
+   "pref": 13,
+   "name": "Marutake Tsukiji",
+   "cat": "Food",
+   "notes": "Tamagoyaki locals prefer to the long Yamacho queue.",
+   "lat": 35.665189,
+   "lng": 139.769972
+  },
+  {
+   "id": "t40",
+   "pref": 13,
+   "name": "Onigiriya Marutoyo",
+   "cat": "Food",
+   "notes": "Rice balls, Tsukiji.",
+   "lat": 35.665383,
+   "lng": 139.769759
+  },
+  {
+   "id": "t41",
+   "pref": 13,
+   "name": "Turret Coffee",
+   "cat": "Food",
+   "notes": "Coffee by Tsukiji market.",
+   "lat": 35.668048,
+   "lng": 139.771985
+  },
+  {
+   "id": "t42",
+   "pref": 13,
+   "name": "Namiyoke Inari Shrine",
+   "cat": "Culture",
+   "notes": "The market's guardian shrine.",
+   "lat": 35.6646,
+   "lng": 139.7719
+  },
+  {
+   "id": "t43",
+   "pref": 13,
+   "name": "teamLab Planets",
+   "cat": "Sight",
+   "notes": "BOOKED: Dec 21, 9:30-10am entry. 6-1-16 Toyosu. Barefoot, knee-deep water - wear roll-up trousers. ~1.5h.",
+   "lat": 35.6489,
+   "lng": 139.7889
+  },
+  {
+   "id": "t44",
+   "pref": 13,
+   "name": "Owariya Asakusa",
+   "cat": "Food",
+   "notes": "Lunch Dec 21: soba and tempura near Kaminarimon, 1-7-1 Asakusa. Cold soba + shrimp tempura; duck soba in winter. Cash only.",
+   "lat": 35.711376,
+   "lng": 139.793671
+  },
+  {
+   "id": "t45",
+   "pref": 13,
+   "name": "Kappabashi Kitchen Street",
+   "cat": "Shopping",
+   "notes": "Kitchen knives, ceramics, lacquerware, ~10am-5pm. Mostly closed weekends - Monday Dec 21 is the only chance. Cash.",
+   "lat": 35.7139,
+   "lng": 139.7886
+  },
+  {
+   "id": "t46",
+   "pref": 13,
+   "name": "Fu Wa Ri",
+   "cat": "Shopping",
+   "notes": "Three floors of ceramics and chopsticks on Kappabashi St, 9:30am-6pm. 2-6-6 Nishiasakusa. They wrap for flying.",
+   "lat": 35.71441,
+   "lng": 139.790328
+  },
+  {
+   "id": "t47",
+   "pref": 13,
+   "name": "Utsuwa Maesaka",
+   "cat": "Shopping",
+   "notes": "Gallery-like handmade pottery and glass, 11am-5pm, north end of Kappabashi. 3-9-4 Nishiasakusa."
+  },
+  {
+   "id": "t48",
+   "pref": 13,
+   "name": "2k540 Aki-Oka Artisan",
+   "cat": "Shopping",
+   "notes": "Craft shops under the train tracks: leather, ceramics, jewellery, hats. 11am-7pm.",
+   "lat": 35.7036,
+   "lng": 139.7745
+  },
+  {
+   "id": "t49",
+   "pref": 13,
+   "name": "Akihabara Electric Town",
+   "cat": "Shopping",
+   "notes": "Electronics, retro games, anime, arcades. Cut first if time runs short.",
+   "lat": 35.7022,
+   "lng": 139.7714
+  },
+  {
+   "id": "t50",
+   "pref": 13,
+   "name": "Xiaoma Ginza",
+   "cat": "Shopping",
+   "notes": "Vintage Hermes, 9F, 11am-7:45pm.",
+   "lat": 35.669104,
+   "lng": 139.761635
+  },
+  {
+   "id": "t51",
+   "pref": 13,
+   "name": "Komehyo Ginza",
+   "cat": "Shopping",
+   "notes": "Designer resale and watches, 11am-8pm.",
+   "lat": 35.670928,
+   "lng": 139.763582
+  },
+  {
+   "id": "t52",
+   "pref": 13,
+   "name": "Gentle Monster Ginza",
+   "cat": "Shopping",
+   "notes": "Eyewear flagship, 11am-8pm."
+  },
+  {
+   "id": "t53",
+   "pref": 13,
+   "name": "Wako",
+   "cat": "Shopping",
+   "notes": "The clock-tower store with Grand Seiko. Closes 7pm.",
+   "lat": 35.6717,
+   "lng": 139.7647
+  },
+  {
+   "id": "t54",
+   "pref": 13,
+   "name": "Maison Hermes Le Forum",
+   "cat": "Sight",
+   "notes": "Free gallery on 8F; use the side entrance. Closes 7pm.",
+   "lat": 35.6721,
+   "lng": 139.763
+  },
+  {
+   "id": "t55",
+   "pref": 13,
+   "name": "Golden Goose HAUS Ginza",
+   "cat": "Shopping",
+   "notes": "Custom sneakers, 11am-8pm."
+  },
+  {
+   "id": "t56",
+   "pref": 13,
+   "name": "Brand Off Ginza",
+   "cat": "Shopping",
+   "notes": "Designer resale, 11am-8pm."
+  },
+  {
+   "id": "t57",
+   "pref": 13,
+   "name": "Art Aquarium Museum GINZA",
+   "cat": "Sight",
+   "notes": "Illuminated goldfish tanks, 9F Mitsukoshi New Bldg. 10am-7pm, last entry 6pm, Y2,500 online. Final Ginza show - leaves Jan 6 2027."
+  },
+  {
+   "id": "t58",
+   "pref": 13,
+   "name": "Shima (wagyu steak)",
+   "cat": "Food",
+   "notes": "BOOKED: Dec 21, 8:30pm. B1 Heiwa Fudosan Nihonbashi Bldg, 3-5-12 Nihonbashi. Sirloin, onion gratin soup, wagyu sandwich. Kitchen closes ~9pm.",
+   "lat": 35.6808,
+   "lng": 139.7757
+  },
+  {
+   "id": "t59",
+   "pref": 13,
+   "name": "Kindal Ginza",
+   "cat": "Shopping",
+   "notes": "Vintage designer, Ginza reference list."
+  },
+  {
+   "id": "t60",
+   "pref": 13,
+   "name": "Black Boutique Ginza",
+   "cat": "Shopping",
+   "notes": "Vintage Chanel, Ginza reference list."
+  },
+  {
+   "id": "t61",
+   "pref": 13,
+   "name": "Orange Boutique Ginza",
+   "cat": "Shopping",
+   "notes": "Vintage Hermes, same building as Black Boutique."
+  },
+  {
+   "id": "t62",
+   "pref": 13,
+   "name": "Casanova Vintage Ginza",
+   "cat": "Shopping",
+   "notes": "Vintage designer, Ginza reference list."
+  },
+  {
+   "id": "t63",
+   "pref": 13,
+   "name": "Vintage Velaa",
+   "cat": "Shopping",
+   "notes": "Vintage Chanel, Ginza reference list."
+  },
+  {
+   "id": "t64",
+   "pref": 13,
+   "name": "Brand Collect Ginza",
+   "cat": "Shopping",
+   "notes": "Designer resale, Ginza reference list."
+  },
+  {
+   "id": "t65",
+   "pref": 13,
+   "name": "Vintage Brand Tokyo",
+   "cat": "Shopping",
+   "notes": "Ginza reference list."
+  },
+  {
+   "id": "t66",
+   "pref": 13,
+   "name": "ALLU Ginza",
+   "cat": "Shopping",
+   "notes": "Designer resale, Ginza reference list."
+  },
+  {
+   "id": "t67",
+   "pref": 13,
+   "name": "Shibuya Loft",
+   "cat": "Shopping",
+   "notes": "Open until 9pm - easy any evening.",
+   "lat": 35.660925,
+   "lng": 139.699575
+  },
+  {
+   "id": "t68",
+   "pref": 13,
+   "name": "Hands Shibuya",
+   "cat": "Shopping",
+   "notes": "Scramble Square 10F; open until 9pm.",
+   "lat": 35.658379,
+   "lng": 139.702216
+  },
+  {
+   "id": "t69",
+   "pref": 13,
+   "name": "Beams Japan Shinjuku",
+   "cat": "Shopping",
+   "notes": "Flagship, Shinjuku."
+  },
+  {
+   "id": "t70",
+   "pref": 13,
+   "name": "Komehyo Shinjuku",
+   "cat": "Shopping",
+   "notes": "Next to Beams Japan.",
+   "lat": 35.692455,
+   "lng": 139.70241
+  },
+  {
+   "id": "t71",
+   "pref": 13,
+   "name": "Kame-Kichi (Nakano Broadway)",
+   "cat": "Shopping",
+   "notes": "Nakano Broadway 3F; 5 min by train past Shinjuku.",
+   "lat": 35.7085,
+   "lng": 139.6654
+  },
+  {
+   "id": "t72",
+   "pref": 13,
+   "name": "Kindal Nakameguro",
+   "cat": "Shopping",
+   "notes": "4 min by train from Shibuya."
+  },
+  {
+   "id": "t73",
+   "pref": 13,
+   "name": "Shimokitazawa vintage streets",
+   "cat": "Shopping",
+   "notes": "Vintage shopping district, 5 min by train from Shibuya.",
+   "lat": 35.6613,
+   "lng": 139.6682
+  },
+  {
+   "id": "t74",
+   "pref": 13,
+   "name": "Mizutani Camera",
+   "cat": "Shopping",
+   "notes": "Ueno; open Tuesdays and Saturdays only.",
+   "lat": 35.710049,
+   "lng": 139.775461
+  },
+  {
+   "id": "t75",
+   "pref": 13,
+   "name": "I'm Donut? Omotesando",
+   "cat": "Food",
+   "notes": "Sweets; also Nakameguro and Shibuya.",
+   "lat": 35.669789,
+   "lng": 139.703189
+  },
+  {
+   "id": "t76",
+   "pref": 13,
+   "name": "Sakurai Japanese Tea Experience",
+   "cat": "Food",
+   "notes": "Matcha, Aoyama. Book ahead."
+  },
+  {
+   "id": "t77",
+   "pref": 13,
+   "name": "Alchemist Aoyama",
+   "cat": "Food",
+   "notes": "Coffee; also in Asakusa."
+  },
+  {
+   "id": "t78",
+   "pref": 13,
+   "name": "Narukiyo",
+   "cat": "Food",
+   "notes": "Izakaya in Shibuya; reserve."
+  },
+  {
+   "id": "t79",
+   "pref": 13,
+   "name": "Onibus Coffee Nakameguro",
+   "cat": "Food",
+   "notes": "Coffee."
+  },
+  {
+   "id": "t80",
+   "pref": 13,
+   "name": "I'm Donut? Nakameguro",
+   "cat": "Food",
+   "notes": "The original shop.",
+   "lat": 35.644444,
+   "lng": 139.699293
+  },
+  {
+   "id": "t81",
+   "pref": 13,
+   "name": "Seirinkan",
+   "cat": "Food",
+   "notes": "Famous Nakameguro pizza; go early."
+  },
+  {
+   "id": "t82",
+   "pref": 13,
+   "name": "Ippodo Tea Marunouchi",
+   "cat": "Food",
+   "notes": "Ippodo's Tokyo shop (your list said Aoyama).",
+   "lat": 35.67699,
+   "lng": 139.761642
+  },
+  {
+   "id": "t83",
+   "pref": 13,
+   "name": "Extinct Media Museum",
+   "cat": "Sight",
+   "notes": "Retro tech museum, Otemachi.",
+   "lat": 35.689613,
+   "lng": 139.767861
+  },
+  {
+   "id": "t84",
+   "pref": 13,
+   "name": "Bongen Coffee Kyobashi",
+   "cat": "Food",
+   "notes": "Quieter than the Ginza branch."
+  },
+  {
+   "id": "t85",
+   "pref": 13,
+   "name": "Higashiya Ginza",
+   "cat": "Food",
+   "notes": "Wagashi and tea salon.",
+   "lat": 35.674296,
+   "lng": 139.767789
+  },
+  {
+   "id": "t86",
+   "pref": 13,
+   "name": "Dolce Tacubo Ginza",
+   "cat": "Food",
+   "notes": "Sweets; check the address."
+  },
+  {
+   "id": "t87",
+   "pref": 13,
+   "name": "AGE.3 Ginza",
+   "cat": "Food",
+   "notes": "Bakery.",
+   "lat": 35.672791,
+   "lng": 139.7713
+  },
+  {
+   "id": "t88",
+   "pref": 13,
+   "name": "Cloud Club Matcha",
+   "cat": "Food",
+   "notes": "Matcha, Ginza.",
+   "lat": 35.670228,
+   "lng": 139.769756
+  },
+  {
+   "id": "t89",
+   "pref": 13,
+   "name": "Bongen Coffee Ginza",
+   "cat": "Food",
+   "notes": "Tiny; queues."
+  },
+  {
+   "id": "t90",
+   "pref": 13,
+   "name": "Toyosu Market",
+   "cat": "Food",
+   "notes": "Closed Dec 20, 23, 31; open Sun Dec 27.",
+   "lat": 35.6458,
+   "lng": 139.7858
+  },
+  {
+   "id": "t91",
+   "pref": 13,
+   "name": "Fukuoka Yame Cha (Toyosu)",
+   "cat": "Food",
+   "notes": "Matcha near Toyosu Market."
+  },
+  {
+   "id": "t92",
+   "pref": 13,
+   "name": "Breadworks Tennozu",
+   "cat": "Food",
+   "notes": "Canal-side bakery; a separate trip."
+  },
+  {
+   "id": "t93",
+   "pref": 13,
+   "name": "Dandelion Chocolate Kuramae",
+   "cat": "Food",
+   "notes": "Bean-to-bar chocolate.",
+   "lat": 35.703593,
+   "lng": 139.789579
+  },
+  {
+   "id": "t94",
+   "pref": 13,
+   "name": "Dotcom Coffee",
+   "cat": "Food",
+   "notes": "Asakusabashi coffee.",
+   "lat": 35.699749,
+   "lng": 139.781969
+  },
+  {
+   "id": "t95",
+   "pref": 13,
+   "name": "Iki Espresso",
+   "cat": "Food",
+   "notes": "Kiyosumi coffee and brunch.",
+   "lat": 35.684415,
+   "lng": 139.79664
+  },
+  {
+   "id": "t96",
+   "pref": 13,
+   "name": "Blue Bottle Kiyosumi",
+   "cat": "Food",
+   "notes": "First Blue Bottle in Japan.",
+   "lat": 35.683,
+   "lng": 139.7995
+  },
+  {
+   "id": "t97",
+   "pref": 13,
+   "name": "Tokyo National Museum",
+   "cat": "Sight",
+   "notes": "Go Dec 18-21; limited galleries Dec 22-25, closed Dec 26-31.",
+   "lat": 35.7188,
+   "lng": 139.7765
+  },
+  {
+   "id": "t98",
+   "pref": 13,
+   "name": "Okachimachi jewellery district",
+   "cat": "Shopping",
+   "notes": "Jewellery shopping area near Ueno.",
+   "lat": 35.706953,
+   "lng": 139.77463
+  },
+  {
+   "id": "t99",
+   "pref": 13,
+   "name": "Toraya Akasaka",
+   "cat": "Food",
+   "notes": "Flagship wagashi (Azuki to Kouri), near The Okura.",
+   "lat": 35.675242,
+   "lng": 139.732592
+  },
+  {
+   "id": "t100",
+   "pref": 13,
+   "name": "Dante Akasaka",
+   "cat": "Food",
+   "notes": "Teppanyaki near the hotel.",
+   "lat": 35.671935,
+   "lng": 139.738299
+  },
+  {
+   "id": "t101",
+   "pref": 13,
+   "name": "Bricolage Bread & Co.",
+   "cat": "Food",
+   "notes": "Bakery, Roppongi, near the hotel.",
+   "lat": 35.659156,
+   "lng": 139.728277
+  },
+  {
+   "id": "t102",
+   "pref": 13,
+   "name": "teamLab Borderless",
+   "cat": "Sight",
+   "notes": "In Azabudai, near The Okura (Planets is the booked one, in Toyosu).",
+   "lat": 35.6605,
+   "lng": 139.7416
+  },
+  {
+   "id": "t103",
+   "pref": 13,
+   "name": "Samurai Restaurant Time",
+   "cat": "Sight",
+   "notes": "Show in Shinjuku.",
+   "lat": 35.694338,
+   "lng": 139.702837
+  },
+  {
+   "id": "t104",
+   "pref": 13,
+   "name": "Bar BenFiddich",
+   "cat": "Food",
+   "notes": "Famous Shinjuku cocktail bar.",
+   "lat": 35.689499,
+   "lng": 139.696595
+  },
+  {
+   "id": "t105",
+   "pref": 13,
+   "name": "Saten Japanese Tea",
+   "cat": "Food",
+   "notes": "Matcha, Nishi-Ogikubo; far west, pair with Nakano."
+  },
+  {
+   "id": "t106",
+   "pref": 1,
+   "name": "Setsu Niseko",
+   "cat": "Stay",
+   "notes": "Trip hotel Dec 22-25. 2-6-9 Niseko Hirafu 1-jo. Lift passes and ski equipment included; pick up gear on arrival.",
+   "lat": 42.8597,
+   "lng": 140.6878
+  },
+  {
+   "id": "t107",
+   "pref": 1,
+   "name": "Niseko Grand Hirafu (skiing)",
+   "cat": "Nature",
+   "notes": "Ski days Dec 23-24, lunch on mountain. Two-day lift passes included.",
+   "lat": 42.863,
+   "lng": 140.6874
+  },
+  {
+   "id": "t108",
+   "pref": 1,
+   "name": "JAM Niseko",
+   "cat": "Food",
+   "notes": "BOOKED: Dec 22, 7:30pm. Small lively izakaya, fresh seafood on an iPad. 4-min walk from Setsu. Cancellation fee if party size changes.",
+   "lat": 42.859,
+   "lng": 140.69
+  },
+  {
+   "id": "t109",
+   "pref": 1,
+   "name": "The Barn Niseko",
+   "cat": "Food",
+   "notes": "BOOKED: Dec 23, 6:45pm, 4 guests, ID UZE5GM. French with Hokkaido ingredients; 7-min walk from Setsu.",
+   "lat": 42.8565,
+   "lng": 140.6845
+  },
+  {
+   "id": "t110",
+   "pref": 1,
+   "name": "Pizzeria R Niseko",
+   "cat": "Food",
+   "notes": "BOOKED: Dec 24, 6:30pm. 1F The Maples. Wood-fired pizza (truffle, crab), ribs. 8-min walk uphill - wear boots.",
+   "lat": 42.8613,
+   "lng": 140.6902
+  },
+  {
+   "id": "t111",
+   "pref": 27,
+   "name": "Centara Grand Hotel Osaka",
+   "cat": "Stay",
+   "notes": "Trip hotel Dec 25. 2-11-50 Nambanaka, next to Namba Parks. Luggage forwarding to Haneda via concierge by 11am Dec 26.",
+   "lat": 34.661,
+   "lng": 135.5015
+  },
+  {
+   "id": "t112",
+   "pref": 27,
+   "name": "Osaka food tour",
+   "cat": "Food",
+   "notes": "Dec 25 evening - this is dinner. Time and meeting point to add."
+  },
+  {
+   "id": "t113",
+   "pref": 27,
+   "name": "Dotonbori",
+   "cat": "Food",
+   "notes": "Neon canal district within walking distance of the hotel.",
+   "lat": 34.6687,
+   "lng": 135.5013
+  },
+  {
+   "id": "t114",
+   "pref": 27,
+   "name": "Namba Parks",
+   "cat": "Shopping",
+   "notes": "Mall and rooftop garden next to the hotel.",
+   "lat": 34.661,
+   "lng": 135.5025
+  },
+  {
+   "id": "t115",
+   "pref": 26,
+   "name": "Genji Kyoto",
+   "cat": "Stay",
+   "notes": "Trip hotel Dec 26-30. 362-3 Hashidonocho, on the Kamo River near Gojo. Downtown 15 min walk; Gion ~20.",
+   "lat": 34.9962,
+   "lng": 135.7667
+  },
+  {
+   "id": "t116",
+   "pref": 26,
+   "name": "PESCo PESCa (head spa)",
+   "cat": "Sight",
+   "notes": "BOOKED: Dec 26, 2pm. 100-2 Shinnyodomae-cho. QUICK SPA 50 x4; Tami adds blow-dry. Code 0182771796351044, +81 75-222-1711."
+  },
+  {
+   "id": "t117",
+   "pref": 26,
+   "name": "Kiyomizu-dera",
+   "cat": "Culture",
+   "notes": "The wooden stage over the hillside. Dec 26 ~3:35pm (closes ~6pm); allow 45 min, then walk downhill.",
+   "lat": 34.9949,
+   "lng": 135.785
+  },
+  {
+   "id": "t118",
+   "pref": 26,
+   "name": "Sannenzaka",
+   "cat": "Sight",
+   "notes": "Stone-stepped lane of old wooden shops; many close 5-6pm.",
+   "lat": 34.9966,
+   "lng": 135.7819
+  },
+  {
+   "id": "t119",
+   "pref": 26,
+   "name": "Ninenzaka",
+   "cat": "Sight",
+   "notes": "Stone-stepped lane below Sannenzaka.",
+   "lat": 34.9977,
+   "lng": 135.781
+  },
+  {
+   "id": "t120",
+   "pref": 26,
+   "name": "Yasaka Pagoda (Hokan-ji)",
+   "cat": "Culture",
+   "notes": "The five-storey pagoda; classic photo from the top of Yasaka-dori.",
+   "lat": 34.9987,
+   "lng": 135.7794
+  },
+  {
+   "id": "t121",
+   "pref": 26,
+   "name": "Gion (Hanamikoji)",
+   "cat": "Sight",
+   "notes": "Teahouse streets; then Shirakawa and Tatsumi Bridge at dusk as lanterns come on.",
+   "lat": 35.0023,
+   "lng": 135.7751
+  },
+  {
+   "id": "t122",
+   "pref": 26,
+   "name": "Yasaka Shrine",
+   "cat": "Culture",
+   "notes": "Lit by lanterns after dark, ~5 min from Sushi Imai.",
+   "lat": 35.0037,
+   "lng": 135.7786
+  },
+  {
+   "id": "t123",
+   "pref": 26,
+   "name": "Sushi Imai",
+   "cat": "Food",
+   "notes": "BOOKED: Dec 26, 7pm. 482-1 Shimokawaracho, Higashiyama. Small counter, nigiri and sashimi omakase.",
+   "lat": 35.0014,
+   "lng": 135.78
+  },
+  {
+   "id": "t124",
+   "pref": 26,
+   "name": "Kinkaku-ji",
+   "cat": "Culture",
+   "notes": "The Golden Pavilion. On the Dec 27 private tour (9am-5pm).",
+   "lat": 35.0394,
+   "lng": 135.7292
+  },
+  {
+   "id": "t125",
+   "pref": 26,
+   "name": "Arashiyama Bamboo Forest",
+   "cat": "Nature",
+   "notes": "On the Dec 27 private tour. Go early normally.",
+   "lat": 35.017,
+   "lng": 135.6711
+  },
+  {
+   "id": "t126",
+   "pref": 26,
+   "name": "Premium Robata Sanda",
+   "cat": "Food",
+   "notes": "BOOKED: Dec 27, 7pm. 318-6 Inaricho, near Shijo/Kiyamachi, 12-min walk from Genji. Pontocho bars steps away.",
+   "lat": 34.989228,
+   "lng": 135.766571
+  },
+  {
+   "id": "t127",
+   "pref": 26,
+   "name": "Nanzen-ji",
+   "cat": "Culture",
+   "notes": "Dec 28, 8:45am. Great Zen temple: climbable Sanmon gate, brick Suirokaku aqueduct. Near-empty early.",
+   "lat": 35.0109,
+   "lng": 135.7943
+  },
+  {
+   "id": "t128",
+   "pref": 26,
+   "name": "Murin-an",
+   "cat": "Nature",
+   "notes": "Dec 28, 9:45am. Meiji-era villa, Ogawa Jihei garden, matcha facing the garden. Book ahead.",
+   "lat": 35.012,
+   "lng": 135.7902
+  },
+  {
+   "id": "t129",
+   "pref": 26,
+   "name": "HOSOO Flagship",
+   "cat": "Shopping",
+   "notes": "Dec 28, 10:45am. 300-year-old Nishijin textile house: shop, gallery, tea counter. 412 Kakimotocho."
+  },
+  {
+   "id": "t130",
+   "pref": 26,
+   "name": "Shoyeido Main Store",
+   "cat": "Shopping",
+   "notes": "Incense with a small museum. Karasuma-dori Nijo, 9am-6pm.",
+   "lat": 35.0135,
+   "lng": 135.7596
+  },
+  {
+   "id": "t131",
+   "pref": 26,
+   "name": "Yamada MPD Art Club",
+   "cat": "Shopping",
+   "notes": "Folk-craft (mingei) and Kawai Kanjiro. 22 Fujikicho, Teramachi.",
+   "lat": 35.015256,
+   "lng": 135.767825
+  },
+  {
+   "id": "t132",
+   "pref": 26,
+   "name": "Ippodo Tea Main Store",
+   "cat": "Food",
+   "notes": "Matcha to buy; tearoom. 52 Tokiwagicho, Teramachi-Nijo, 10am-5pm.",
+   "lat": 35.014,
+   "lng": 135.767
+  },
+  {
+   "id": "t133",
+   "pref": 26,
+   "name": "Nagata Antiques",
+   "cat": "Shopping",
+   "notes": "Antique ceramics; the owner explains each piece. 723-1 Yohojimaecho.",
+   "lat": 35.014298,
+   "lng": 135.767171
+  },
+  {
+   "id": "t134",
+   "pref": 26,
+   "name": "APFR Kyoto",
+   "cat": "Shopping",
+   "notes": "Fragrance and incense. 439-1 Yamamotocho, Nijo-dori.",
+   "lat": 35.012881,
+   "lng": 135.766715
+  },
+  {
+   "id": "t135",
+   "pref": 26,
+   "name": "Kyukyodo",
+   "cat": "Shopping",
+   "notes": "Paper, incense and calligraphy since 1663. Teramachi.",
+   "lat": 35.009814,
+   "lng": 135.767298
+  },
+  {
+   "id": "t136",
+   "pref": 26,
+   "name": "Graphpaper Kyoto",
+   "cat": "Shopping",
+   "notes": "Menswear with an inner garden. 88-1 Daikokucho, noon-7pm.",
+   "lat": 35.00735,
+   "lng": 135.764986
+  },
+  {
+   "id": "t137",
+   "pref": 26,
+   "name": "Kapital Kyoto",
+   "cat": "Shopping",
+   "notes": "Japanese denim. 352 Iseyacho, 11am-8pm.",
+   "lat": 35.006663,
+   "lng": 135.766334
+  },
+  {
+   "id": "t138",
+   "pref": 26,
+   "name": "Slow Kyoto",
+   "cat": "Shopping",
+   "notes": "Leather bags and wallets. 160 Takoyacho.",
+   "lat": 35.006176,
+   "lng": 135.766018
+  },
+  {
+   "id": "t139",
+   "pref": 26,
+   "name": "Kyo Amahare",
+   "cat": "Shopping",
+   "notes": "Ceramics and crafts. 127 Aburayacho; Nishiki Market 2 min away for lunch.",
+   "lat": 35.006204,
+   "lng": 135.7649
+  },
+  {
+   "id": "t140",
+   "pref": 26,
+   "name": "Nishiki Market",
+   "cat": "Food",
+   "notes": "Kyoto's kitchen. Late Dec: packed with New Year shoppers; go before 4pm.",
+   "lat": 35.005,
+   "lng": 135.7646
+  },
+  {
+   "id": "t141",
+   "pref": 26,
+   "name": "Lacquer class (Akagane Resort)",
+   "cat": "Sight",
+   "notes": "BOOKED: Dec 28, 3-5pm. Akagane Resort Kyoto Higashiyama 1925, 400-1 Kinencho.",
+   "lat": 34.9918,
+   "lng": 135.773
+  },
+  {
+   "id": "t142",
+   "pref": 26,
+   "name": "Kanaami Tsuji",
+   "cat": "Shopping",
+   "notes": "Hand-woven wire tea strainers. 362 Masuyacho, Kodaiji (Ichinenzaka).",
+   "lat": 34.999,
+   "lng": 135.7808
+  },
+  {
+   "id": "t143",
+   "pref": 26,
+   "name": "T.T (Taiga Takahashi)",
+   "cat": "Shopping",
+   "notes": "Machiya flagship. 570-120 Gion Minamigawa, noon-7pm.",
+   "lat": 35.0028,
+   "lng": 135.7757
+  },
+  {
+   "id": "t144",
+   "pref": 26,
+   "name": "Yagi Antiques",
+   "cat": "Shopping",
+   "notes": "Antique ceramics and prints by the Shirakawa canal. 324 Nishinocho, closes 6pm.",
+   "lat": 35.00646,
+   "lng": 135.773808
+  },
+  {
+   "id": "t145",
+   "pref": 26,
+   "name": "Momotaro Jeans Kyoto",
+   "cat": "Shopping",
+   "notes": "Backup to Aoyama. 3-256-2 Umemotocho, 11am-7pm; check year-end closure.",
+   "lat": 35.006149,
+   "lng": 135.776913
+  },
+  {
+   "id": "t146",
+   "pref": 26,
+   "name": "Gion Tempura Koromo",
+   "cat": "Food",
+   "notes": "BOOKED: Dec 28, 7pm. 570-8 Gionmachi Minamigawa. Tempura course ending with eel rice; sake pairing.",
+   "lat": 35.0024,
+   "lng": 135.776
+  },
+  {
+   "id": "t147",
+   "pref": 26,
+   "name": "Fushimi Inari Taisha",
+   "cat": "Culture",
+   "notes": "Dec 29, 7:30-9:30am, before the crowds. Yotsutsuji viewpoint ~1-1.5h; skip the full loop.",
+   "lat": 34.9671,
+   "lng": 135.7727
+  },
+  {
+   "id": "t148",
+   "pref": 26,
+   "name": "Tofuku-ji",
+   "cat": "Culture",
+   "notes": "Optional Dec 29: Mirei Shigemori's modernist Hojo gardens (1939). 9am-3:30pm winter; Hojo ticket only.",
+   "lat": 34.9763,
+   "lng": 135.774
+  },
+  {
+   "id": "t149",
+   "pref": 26,
+   "name": "Sanjusangen-do",
+   "cat": "Culture",
+   "notes": "Optional instead of Tofuku-ji: 120m hall with 1,001 gilded Kannon. 9am-4pm winter, Y600. No photos.",
+   "lat": 34.9878,
+   "lng": 135.7717
+  },
+  {
+   "id": "t150",
+   "pref": 26,
+   "name": "Kura Daily Store",
+   "cat": "Shopping",
+   "notes": "Dec 29, 10am. Handmade kitchenware, textiles, some vintage. 55-55 Yonchome, Kamigyo."
+  },
+  {
+   "id": "t151",
+   "pref": 26,
+   "name": "Stactile",
+   "cat": "Shopping",
+   "notes": "Select shop in an old braid workshop; hard to find, follow the Maps photos. 147 Koderacho.",
+   "lat": 35.025751,
+   "lng": 135.75058
+  },
+  {
+   "id": "t152",
+   "pref": 26,
+   "name": "Kaikado",
+   "cat": "Shopping",
+   "notes": "Hand-made metal tea caddies, 150-year-old workshop. 84-1 Umeminatocho; 3 min from Genji. Closed Mondays.",
+   "lat": 34.9897,
+   "lng": 135.7647
+  },
+  {
+   "id": "t153",
+   "pref": 26,
+   "name": "POJ Studio",
+   "cat": "Shopping",
+   "notes": "Crafts and ceramics. 528-1 Shimourokogatacho, 10am-5pm.",
+   "lat": 34.996897,
+   "lng": 135.76546
+  },
+  {
+   "id": "t154",
+   "pref": 26,
+   "name": "D&Department Kyoto",
+   "cat": "Shopping",
+   "notes": "Regional craft inside Bukko-ji temple; cafe for lunch. 11am-6pm.",
+   "lat": 35.0005,
+   "lng": 135.7604
+  },
+  {
+   "id": "t155",
+   "pref": 26,
+   "name": "Decouverte Kyoto",
+   "cat": "Shopping",
+   "notes": "Vintage jewellery and bags (Chanel, Tiffany). Iidaya Bldg 1F.",
+   "lat": 35.002957,
+   "lng": 135.767697
+  },
+  {
+   "id": "t156",
+   "pref": 26,
+   "name": "Komehyo Kyoto",
+   "cat": "Shopping",
+   "notes": "Designer resale, 1-2F, 563 Nakanocho, 11am-8pm.",
+   "lat": 35.004407,
+   "lng": 135.767632
+  },
+  {
+   "id": "t157",
+   "pref": 26,
+   "name": "Brand Off Kyoto",
+   "cat": "Shopping",
+   "notes": "Designer resale with authentication. 351 Shimo-Osakacho, Kawaramachi.",
+   "lat": 35.005086,
+   "lng": 135.769659
+  },
+  {
+   "id": "t158",
+   "pref": 26,
+   "name": "Montbell Kyoto",
+   "cat": "Shopping",
+   "notes": "Outdoor gear. 530-1 Higashigawacho, 11am-8pm.",
+   "lat": 35.005382,
+   "lng": 135.767477
+  },
+  {
+   "id": "t159",
+   "pref": 26,
+   "name": "Kindal Kyoto",
+   "cat": "Shopping",
+   "notes": "Designer resale, 1 min from Montbell. 282 Enpukujimaecho.",
+   "lat": 35.005595,
+   "lng": 135.766696
+  },
+  {
+   "id": "t160",
+   "pref": 26,
+   "name": "Sowgen",
+   "cat": "Shopping",
+   "notes": "Curated antiques and vintage; closes 7pm, don't leave it last. 573 Takamiyacho.",
+   "lat": 35.01099,
+   "lng": 135.761851
+  },
+  {
+   "id": "t161",
+   "pref": 26,
+   "name": "Roger's",
+   "cat": "Shopping",
+   "notes": "Vintage Americana and Japanese denim; Roger's North Land in the basement next door. 241 Eirakucho.",
+   "lat": 35.007894,
+   "lng": 135.766812
+  },
+  {
+   "id": "t162",
+   "pref": 26,
+   "name": "Salamanca Vintage (Sanjo)",
+   "cat": "Shopping",
+   "notes": "Vintage designer bags and watches. 14-3 Ishibashicho, noon-9pm.",
+   "lat": 35.010995,
+   "lng": 135.754668
+  },
+  {
+   "id": "t163",
+   "pref": 26,
+   "name": "Big Time Kyoto",
+   "cat": "Shopping",
+   "notes": "Large vintage clothing store, B1-3F, neatly sorted. 1 min from Salamanca.",
+   "lat": 35.008751,
+   "lng": 135.767444
+  },
+  {
+   "id": "t164",
+   "pref": 26,
+   "name": "Nikudokoro ONISHI",
+   "cat": "Food",
+   "notes": "BOOKED: Dec 29, 7pm, 4 seats under Tami Wassong. Teramachi south of Nijo. Top-grade wagyu a la carte. Cancellation Y11,000pp from 2 days before.",
+   "lat": 35.0128,
+   "lng": 135.7672
+  },
+  {
+   "id": "t165",
+   "pref": 26,
+   "name": "Bee's Knees",
+   "cat": "Food",
+   "notes": "Speakeasy behind a yellow door marked 'The Book Store', Kiyamachi near Shijo. Opens 6pm; ~24 seats, waitlist by 8pm.",
+   "lat": 35.0053,
+   "lng": 135.7706
+  },
+  {
+   "id": "t166",
+   "pref": 26,
+   "name": "Gion Loka",
+   "cat": "Food",
+   "notes": "Kaiseki at Sowaka; reserve."
+  },
+  {
+   "id": "t167",
+   "pref": 26,
+   "name": "Cigar Bar Sui",
+   "cat": "Food",
+   "notes": "Gion bar."
+  },
+  {
+   "id": "t168",
+   "pref": 26,
+   "name": "Bar & Design Shimon",
+   "cat": "Food",
+   "notes": "Gion bar."
+  },
+  {
+   "id": "t169",
+   "pref": 26,
+   "name": "CICON Rooftop Bar",
+   "cat": "Food",
+   "notes": "Kiyomizu-Gojo; open in winter.",
+   "lat": 34.994943,
+   "lng": 135.774173
+  },
+  {
+   "id": "t170",
+   "pref": 26,
+   "name": "Ginza Music Bar Kyoto",
+   "cat": "Food",
+   "notes": "Kiyamachi; closed Mondays."
+  },
+  {
+   "id": "t171",
+   "pref": 26,
+   "name": "Good Morning Record Bar",
+   "cat": "Food",
+   "notes": "Kawaramachi record bar."
+  },
+  {
+   "id": "t172",
+   "pref": 26,
+   "name": "Record Sakaba Beatle Momo",
+   "cat": "Food",
+   "notes": "Vinyl bar, Kiyamachi."
+  },
+  {
+   "id": "t173",
+   "pref": 26,
+   "name": "Bar Cavalier",
+   "cat": "Food",
+   "notes": "Kiyamachi bar."
+  },
+  {
+   "id": "t174",
+   "pref": 26,
+   "name": "Cafe/Bar OIL",
+   "cat": "Food",
+   "notes": "6F, half a block south of Sanjo."
+  },
+  {
+   "id": "t175",
+   "pref": 26,
+   "name": "P.M. Sounds",
+   "cat": "Food",
+   "notes": "Location not confirmed; check in Maps."
+  },
+  {
+   "id": "t176",
+   "pref": 26,
+   "name": "Kamisoe",
+   "cat": "Shopping",
+   "notes": "Karakami paper; closed Mon-Tue.",
+   "lat": 35.037682,
+   "lng": 135.746933
+  },
+  {
+   "id": "t177",
+   "pref": 26,
+   "name": "Yahho",
+   "cat": "Shopping",
+   "notes": "Antique Meiji furniture; closed Mon-Tue."
+  },
+  {
+   "id": "t178",
+   "pref": 14,
+   "name": "Gora Kadan",
+   "cat": "Stay",
+   "notes": "Trip hotel Dec 30. BOOKED: KADAN SPA 3pm + 4:30pm; kaiseki dinner included. Private transfers booked.",
+   "lat": 35.2474,
+   "lng": 139.0437
+  },
+  {
+   "id": "t179",
+   "pref": 14,
+   "name": "Hakone Open-Air Museum",
+   "cat": "Sight",
+   "notes": "Dec 30 late morning: 120+ sculptures in hillside gardens + Picasso Pavilion. 9am-5pm, Y1,800 online. Dress warm; ~1.5-2h.",
+   "lat": 35.2444,
+   "lng": 139.0506
+  }
+ ],
+ "route": [
+  {
+   "id": "t1",
+   "day": 1
+  },
+  {
+   "id": "t3",
+   "day": 1
+  },
+  {
+   "id": "t4",
+   "day": 1
+  },
+  {
+   "id": "t5",
+   "day": 1
+  },
+  {
+   "id": "t2",
+   "day": 1
+  },
+  {
+   "id": "t6",
+   "day": 2
+  },
+  {
+   "id": "t7",
+   "day": 2
+  },
+  {
+   "id": "t8",
+   "day": 2
+  },
+  {
+   "id": "t12",
+   "day": 2
+  },
+  {
+   "id": "t22",
+   "day": 2
+  },
+  {
+   "id": "t26",
+   "day": 2
+  },
+  {
+   "id": "t27",
+   "day": 2
+  },
+  {
+   "id": "t29",
+   "day": 2
+  },
+  {
+   "id": "t30",
+   "day": 2
+  },
+  {
+   "id": "t33",
+   "day": 3
+  },
+  {
+   "id": "t43",
+   "day": 3
+  },
+  {
+   "id": "t44",
+   "day": 3
+  },
+  {
+   "id": "t45",
+   "day": 3
+  },
+  {
+   "id": "t48",
+   "day": 3
+  },
+  {
+   "id": "t49",
+   "day": 3
+  },
+  {
+   "id": "t53",
+   "day": 3
+  },
+  {
+   "id": "t54",
+   "day": 3
+  },
+  {
+   "id": "t58",
+   "day": 3
+  },
+  {
+   "id": "t106",
+   "day": 4
+  },
+  {
+   "id": "t108",
+   "day": 4
+  },
+  {
+   "id": "t107",
+   "day": 5
+  },
+  {
+   "id": "t109",
+   "day": 5
+  },
+  {
+   "id": "t110",
+   "day": 6
+  },
+  {
+   "id": "t111",
+   "day": 7
+  },
+  {
+   "id": "t112",
+   "day": 7
+  },
+  {
+   "id": "t113",
+   "day": 7
+  },
+  {
+   "id": "t115",
+   "day": 8
+  },
+  {
+   "id": "t116",
+   "day": 8
+  },
+  {
+   "id": "t117",
+   "day": 8
+  },
+  {
+   "id": "t118",
+   "day": 8
+  },
+  {
+   "id": "t119",
+   "day": 8
+  },
+  {
+   "id": "t120",
+   "day": 8
+  },
+  {
+   "id": "t121",
+   "day": 8
+  },
+  {
+   "id": "t122",
+   "day": 8
+  },
+  {
+   "id": "t123",
+   "day": 8
+  },
+  {
+   "id": "t124",
+   "day": 9
+  },
+  {
+   "id": "t125",
+   "day": 9
+  },
+  {
+   "id": "t126",
+   "day": 9
+  },
+  {
+   "id": "t127",
+   "day": 10
+  },
+  {
+   "id": "t128",
+   "day": 10
+  },
+  {
+   "id": "t129",
+   "day": 10
+  },
+  {
+   "id": "t132",
+   "day": 10
+  },
+  {
+   "id": "t140",
+   "day": 10
+  },
+  {
+   "id": "t141",
+   "day": 10
+  },
+  {
+   "id": "t146",
+   "day": 10
+  },
+  {
+   "id": "t147",
+   "day": 11
+  },
+  {
+   "id": "t150",
+   "day": 11
+  },
+  {
+   "id": "t152",
+   "day": 11
+  },
+  {
+   "id": "t154",
+   "day": 11
+  },
+  {
+   "id": "t164",
+   "day": 11
+  },
+  {
+   "id": "t165",
+   "day": 11
+  },
+  {
+   "id": "t178",
+   "day": 12
+  },
+  {
+   "id": "t179",
+   "day": 12
+  }
+ ]
+}

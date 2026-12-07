@@ -133,7 +133,7 @@
     <div class="route-foot">
       <button id="export-btn">Export JSON</button>
       <button id="import-btn">Import</button>
-      <button id="reset-btn" class="ghost">Reset to samples</button>
+      <button id="reset-btn" class="ghost">Reset to trip plan</button>
       <input type="file" id="import-file" accept=".json" style="display:none">
     </div>
   </div>
@@ -143,46 +143,19 @@
 const CATS = ["Sight","Food","Nature","Culture","Shopping","Stay"];
 const PREF_NAMES = {1:"Hokkaido",2:"Aomori",3:"Iwate",4:"Miyagi",5:"Akita",6:"Yamagata",7:"Fukushima",8:"Ibaraki",9:"Tochigi",10:"Gunma",11:"Saitama",12:"Chiba",13:"Tokyo",14:"Kanagawa",15:"Niigata",16:"Toyama",17:"Ishikawa",18:"Fukui",19:"Yamanashi",20:"Nagano",21:"Gifu",22:"Shizuoka",23:"Aichi",24:"Mie",25:"Shiga",26:"Kyoto",27:"Osaka",28:"Hyogo",29:"Nara",30:"Wakayama",31:"Tottori",32:"Shimane",33:"Okayama",34:"Hiroshima",35:"Yamaguchi",36:"Tokushima",37:"Kagawa",38:"Ehime",39:"Kochi",40:"Fukuoka",41:"Saga",42:"Nagasaki",43:"Kumamoto",44:"Oita",45:"Miyazaki",46:"Kagoshima",47:"Okinawa"};
 
-// ---- preloaded sample data ----
-const SAMPLE = {
-  places: [
-    {id:"p1", pref:13, name:"Senso-ji Temple", cat:"Culture", notes:"Tokyo's oldest temple, in Asakusa. Go early (7–8am) to beat crowds; Nakamise street for snacks."},
-    {id:"p2", pref:13, name:"Shibuya Crossing & Center Gai", cat:"Sight", notes:"Best view from Shibuya Sky at sunset — book tickets ahead."},
-    {id:"p3", pref:13, name:"Tsukiji Outer Market", cat:"Food", notes:"Tamagoyaki, tuna bowls, knife shops. Morning visit; most stalls close by 2pm."},
-    {id:"p4", pref:26, name:"Fushimi Inari Taisha", cat:"Culture", notes:"Thousands of torii gates. Hike to the top takes ~2h; go at dawn or after 5pm."},
-    {id:"p5", pref:26, name:"Arashiyama Bamboo Grove", cat:"Nature", notes:"Pair with Tenryu-ji temple and the Katsura riverside. Rent bikes."},
-    {id:"p6", pref:26, name:"Nishiki Market", cat:"Food", notes:"\"Kyoto's kitchen\" — tako tamago, yuba, matcha everything."},
-    {id:"p7", pref:27, name:"Dotonbori", cat:"Food", notes:"Takoyaki, kushikatsu, the Glico sign. Go at night for neon."},
-    {id:"p8", pref:27, name:"Osaka Castle", cat:"Sight", notes:"Best in cherry-blossom season; the park is free, museum inside the keep."},
-    {id:"p9", pref:29, name:"Nara Park & Todai-ji", cat:"Culture", notes:"Bowing deer + the Great Buddha. Easy day trip from Kyoto or Osaka."},
-    {id:"p10", pref:34, name:"Itsukushima Shrine (Miyajima)", cat:"Sight", notes:"Floating torii gate. Check the tide table — high tide for photos, low tide to walk out."},
-    {id:"p11", pref:34, name:"Peace Memorial Park & Museum", cat:"Culture", notes:"Plan 2–3 hours. Okonomiyaki (Hiroshima-style) nearby at Okonomimura."},
-    {id:"p12", pref:1, name:"Sapporo & Odori Park", cat:"Sight", notes:"Snow Festival in Feb; miso ramen in Susukino's Ramen Alley."},
-    {id:"p13", pref:1, name:"Furano & Biei", cat:"Nature", notes:"Lavender fields in July, Blue Pond at Biei. Rent a car."},
-    {id:"p14", pref:40, name:"Fukuoka Yatai Stalls", cat:"Food", notes:"Open-air food stalls along the Naka river — tonkotsu ramen's birthplace."},
-    {id:"p15", pref:20, name:"Jigokudani Snow Monkey Park", cat:"Nature", notes:"Monkeys bathe in hot springs Dec–Mar. Stay in Yudanaka onsen town."},
-    {id:"p16", pref:17, name:"Kenroku-en Garden (Kanazawa)", cat:"Nature", notes:"One of Japan's top three gardens. Pair with the 21st Century Museum and Omicho market."},
-    {id:"p17", pref:47, name:"Churaumi Aquarium & Kouri Island", cat:"Sight", notes:"Whale sharks! Drive the Kouri bridge for the best beaches."},
-    {id:"p18", pref:14, name:"Kamakura & Enoshima", cat:"Culture", notes:"Great Buddha, Hase-dera, then the Enoden line along the coast."},
-    {id:"p19", pref:21, name:"Shirakawa-go", cat:"Sight", notes:"Gassho-zukuri farmhouses. Bus from Takayama or Kanazawa; magical under snow."},
-    {id:"p20", pref:22, name:"Mt. Fuji viewpoints (Hakone side)", cat:"Nature", notes:"Clearest views Nov–Feb mornings. Lake Kawaguchiko panorama ropeway."}
-  ],
-  route: [
-    {id:"p1",day:1},{id:"p3",day:1},{id:"p2",day:1},
-    {id:"p18",day:2},
-    {id:"p15",day:3},
-    {id:"p16",day:4},{id:"p19",day:4},
-    {id:"p4",day:5},{id:"p5",day:5},
-    {id:"p9",day:6},
-    {id:"p7",day:7},
-    {id:"p11",day:8},{id:"p10",day:8},
-    {id:"p14",day:9}
-  ]
-};
-
 // ---- state ----
+// The trip itinerary (places + day-by-day route) lives in trip.json and loads
+// as the default dataset when nothing is saved yet.
 const KEY = "japan-trip-planner-v1";
 let state = load();
+function loadTrip(replace){
+  fetch("trip.json").then(r=>r.json()).then(t=>{
+    if(replace || !state.places.length){
+      state = {title:t.title, start:t.start, places:t.places, route:normalizeRoute(t.route)};
+      save(); renderAll();
+    }
+  }).catch(()=>{});
+}
 let selectedPref = null;
 let mapHover = null;
 
@@ -196,7 +169,7 @@ function load(){
     const raw = localStorage.getItem(KEY);
     if(raw){ const s = JSON.parse(raw); if(s && Array.isArray(s.places)){ s.route = normalizeRoute(s.route); return s; } }
   }catch(e){}
-  const s = JSON.parse(JSON.stringify(SAMPLE)); s.route = normalizeRoute(s.route); return s;
+  return {places:[], route:[]};
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 function uid(){ return "p" + Math.random().toString(36).slice(2,9); }
@@ -446,6 +419,12 @@ function renderPref(){
 }
 
 // ---- route panel ----
+function dayDate(day){
+  if(!state.start) return "";
+  const d = new Date(state.start + "T00:00:00");
+  d.setDate(d.getDate() + day - 1);
+  return " · " + d.toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"});
+}
 function renderRoute(){
   const el = document.getElementById("route-list");
   state.route = normalizeRoute(state.route);
@@ -460,7 +439,7 @@ function renderRoute(){
     if(e.r.day !== curDay){
       curDay = e.r.day;
       const prefs = [...new Set(entries.filter(x=>x.r.day===curDay).map(x=>PREF_NAMES[x.p.pref]))].join(" · ");
-      html += `<div class="day-head"><b>Day ${curDay}</b><small>${prefs}</small></div>`;
+      html += `<div class="day-head"><b>Day ${curDay}${dayDate(curDay)}</b><small>${prefs}</small></div>`;
     }
     n++;
     const dayOpts = Array.from({length:lastDay+1},(_,k)=>k+1)
@@ -568,17 +547,17 @@ document.getElementById("import-file").onchange = (e)=>{
   e.target.value = "";
 };
 document.getElementById("reset-btn").onclick = ()=>{
-  if(confirm("Replace everything with the sample destinations?")){
-    state = JSON.parse(JSON.stringify(SAMPLE)); save(); renderAll();
-  }
+  if(confirm("Replace everything with the original trip plan?")) loadTrip(true);
 };
 
 function renderAll(){
+  if(state.title) document.querySelector("header h1").textContent = state.title;
   if(selectedPref) showDetail();
   else { hideDetail(); drawMap(); }
   renderPref(); renderRoute();
 }
 renderAll();
+loadTrip(false);
 window.addEventListener("resize", ()=>{ clearTimeout(window.__rz); window.__rz=setTimeout(()=>{ if(!selectedPref) drawMap(); },200); });
 </script>
 </body>
