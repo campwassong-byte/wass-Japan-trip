@@ -222,7 +222,7 @@ const PREF_NAMES = {1:"Hokkaido",2:"Aomori",3:"Iwate",4:"Miyagi",5:"Akita",6:"Ya
 const KEY = "japan-trip-planner-v1";
 let state = load();
 function loadTrip(replace){
-  fetch("trip.json").then(r=>r.json()).then(t=>{
+  fetch("trip.json", {cache:"no-cache"}).then(r=>r.json()).then(t=>{
     if(replace || !state.places.length){
       state = {title:t.title, start:t.start, places:t.places, route:normalizeRoute(t.route)};
       save(); renderAll();
@@ -255,7 +255,7 @@ function maxDay(){ return state.route.reduce((m,r)=>Math.max(m,r.day), 0); }
 let catalog = {};        // pref code -> [{n, la, ln, d}]
 let dbQuery = "";
 const fixDbPlace = p=>({...p, n:p.n.replace(/\s*\n\s*/g," · ")});
-fetch("places-db.json").then(r=>r.json()).then(db=>{
+fetch("places-db.json", {cache:"no-cache"}).then(r=>r.json()).then(db=>{
   if(db.prefs){ for(const k in db.prefs) catalog[+k] = db.prefs[k].places.map(fixDbPlace); } // v2: multi-prefecture
   else catalog[db.pref] = db.places.map(fixDbPlace);                                        // v1: Tokyo only
   renderAll();
