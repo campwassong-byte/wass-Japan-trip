@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan Trip Planner</title>
+<script src="../dist/jpmap.js"></script>
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#15171c; --panel:#1d2026; --ink:#e8e6e1; --muted:#9aa0ab;
+    --accent:#e05a72; --accent-soft:#3a2229; --route:#5aa3c7;
+    --line:#2d313a; --chip:#2a2e37; --card-soft:#23262e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;align-items:baseline;gap:14px;padding:18px 26px 8px}
+  header h1{margin:0;font-size:22px;letter-spacing:.02em}
+  header span{color:var(--muted);font-size:13px}
+  .layout{display:grid;grid-template-columns:minmax(380px,1.2fr) 340px 320px;gap:16px;padding:12px 26px 26px;align-items:start}
+  @media(max-width:1100px){.layout{grid-template-columns:1fr 1fr}.map-card{grid-column:1/-1}}
+  @media(max-width:760px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card h2{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  #map-holder{display:flex;justify-content:center}
+  #map-holder canvas{max-width:100%;cursor:pointer}
+  .legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  #hover-name{min-height:20px;font-size:14px;font-weight:600;margin-top:8px;text-align:center;color:var(--accent)}
+
+  .pref-title{display:flex;align-items:baseline;justify-content:space-between}
+  .pref-title h3{margin:0;font-size:20px}
+  .pref-title small{color:var(--muted)}
+  .empty{color:var(--muted);font-size:13px;padding:10px 0}
+  .place{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card-soft)}
+  .place-top{display:flex;align-items:center;gap:8px}
+  .place-top b{font-size:14px;flex:1}
+  .cat{font-size:11px;background:var(--chip);border-radius:20px;padding:2px 9px;white-space:nowrap}
+  .place p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .place .actions{margin-top:8px;display:flex;gap:6px}
+  button{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
+  button:hover{border-color:var(--muted)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{filter:brightness(1.08)}
+  button.ghost{background:transparent;border-color:transparent;color:var(--muted);padding:5px 6px}
+  form.add{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px}
+  input,select,textarea{font:inherit;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;background:var(--card-soft)}
+  textarea{resize:vertical;min-height:50px}
+
+  .route-stop{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:7px 0;background:var(--card-soft)}
+  .route-stop select.day-sel{width:auto;padding:3px 6px;font-size:12px;flex-shrink:0}
+  .day-head{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+  .day-head:first-child{margin-top:2px}
+  .day-head b{font-size:13px;color:var(--route);text-transform:uppercase;letter-spacing:.06em}
+  .day-head small{color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .route-stop .num{width:24px;height:24px;border-radius:50%;background:var(--route);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+  .route-stop .info{flex:1;min-width:0}
+  .route-stop .info b{font-size:13.5px;display:block}
+  .route-stop .info small{color:var(--muted)}
+  .route-stop .btns{display:flex;flex-direction:column;gap:2px}
+  .route-stop .btns button{padding:0 6px;font-size:11px;line-height:1.6}
+  .route-foot{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  #global-search{margin-bottom:8px}
+  .g-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;margin:4px 0;background:var(--card-soft)}
+  .g-row .g-info{flex:1;min-width:0}
+  .g-row b{font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .g-row small{color:var(--muted);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .g-row button{padding:2px 9px;flex-shrink:0}
+  .db-sec{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+  .db-sec h2{margin:0 0 8px}
+  .db-count{font-size:11.5px;color:var(--muted);margin:8px 0 2px}
+  .db-item{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:7px 0;background:var(--card-soft)}
+  .db-top{display:flex;align-items:baseline;gap:8px}
+  .db-top b{font-size:13.5px;flex:1}
+  .db-item p{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
+  .db-item .actions{margin-top:7px}
+  a{color:var(--route)}
+  .db-top a, .maplink{font-size:11.5px;text-decoration:none;white-space:nowrap}
+  .maplink{margin-right:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Japan Trip Planner</h1>
+  <span>Click a prefecture to see &amp; add places · build your route on the right</span>
+</header>
+
+<div class="layout">
+  <div class="card map-card">
+    <h2>Map</h2>
+    <div id="map-holder"></div>
+    <div id="hover-name">&nbsp;</div>
+    <div class="legend">
+      <span><i style="background:#3a3e47"></i>No places yet</span>
+      <span><i style="background:#e05a72"></i>Has saved places</span>
+      <span><i style="background:#5aa3c7"></i>On your route</span>
+      <span><i style="background:#f0b429"></i>Selected</span>
+    </div>
+  </div>
+
+  <div class="card" id="pref-panel">
+    <h2>Prefecture</h2>
+    <div id="pref-content">
+      <div class="empty">Click a prefecture on the map to view its destinations and recommendations, or to add your own.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Your Route</h2>
+    <input id="global-search" placeholder="Search all locations to add a stop…" autocomplete="off">
+    <div id="global-results"></div>
+    <div id="route-list"><div class="empty">No stops yet. Open a prefecture and press “+ Route” on a place.</div></div>
+    <div class="route-foot">
+      <button id="export-btn">Export JSON</button>
+      <button id="import-btn">Import</button>
+      <button id="reset-btn" class="ghost">Reset to samples</button>
+      <input type="file" id="import-file" accept=".json" style="display:none">
+    </div>
+  </div>
+</div>
+
+<script>
+const CATS = ["Sight","Food","Nature","Culture","Shopping","Stay"];
+const PREF_NAMES = {1:"Hokkaido",2:"Aomori",3:"Iwate",4:"Miyagi",5:"Akita",6:"Yamagata",7:"Fukushima",8:"Ibaraki",9:"Tochigi",10:"Gunma",11:"Saitama",12:"Chiba",13:"Tokyo",14:"Kanagawa",15:"Niigata",16:"Toyama",17:"Ishikawa",18:"Fukui",19:"Yamanashi",20:"Nagano",21:"Gifu",22:"Shizuoka",23:"Aichi",24:"Mie",25:"Shiga",26:"Kyoto",27:"Osaka",28:"Hyogo",29:"Nara",30:"Wakayama",31:"Tottori",32:"Shimane",33:"Okayama",34:"Hiroshima",35:"Yamaguchi",36:"Tokushima",37:"Kagawa",38:"Ehime",39:"Kochi",40:"Fukuoka",41:"Saga",42:"Nagasaki",43:"Kumamoto",44:"Oita",45:"Miyazaki",46:"Kagoshima",47:"Okinawa"};
+
+// ---- preloaded sample data ----
+const SAMPLE = {
+  places: [
+    {id:"p1", pref:13, name:"Senso-ji Temple", cat:"Culture", notes:"Tokyo's oldest temple, in Asakusa. Go early (7–8am) to beat crowds; Nakamise street for snacks."},
+    {id:"p2", pref:13, name:"Shibuya Crossing & Center Gai", cat:"Sight", notes:"Best view from Shibuya Sky at sunset — book tickets ahead."},
+    {id:"p3", pref:13, name:"Tsukiji Outer Market", cat:"Food", notes:"Tamagoyaki, tuna bowls, knife shops. Morning visit; most stalls close by 2pm."},
+    {id:"p4", pref:26, name:"Fushimi Inari Taisha", cat:"Culture", notes:"Thousands of torii gates. Hike to the top takes ~2h; go at dawn or after 5pm."},
+    {id:"p5", pref:26, name:"Arashiyama Bamboo Grove", cat:"Nature", notes:"Pair with Tenryu-ji temple and the Katsura riverside. Rent bikes."},
+    {id:"p6", pref:26, name:"Nishiki Market", cat:"Food", notes:"\"Kyoto's kitchen\" — tako tamago, yuba, matcha everything."},
+    {id:"p7", pref:27, name:"Dotonbori", cat:"Food", notes:"Takoyaki, kushikatsu, the Glico sign. Go at night for neon."},
+    {id:"p8", pref:27, name:"Osaka Castle", cat:"Sight", notes:"Best in cherry-blossom season; the park is free, museum inside the keep."},
+    {id:"p9", pref:29, name:"Nara Park & Todai-ji", cat:"Culture", notes:"Bowing deer + the Great Buddha. Easy day trip from Kyoto or Osaka."},
+    {id:"p10", pref:34, name:"Itsukushima Shrine (Miyajima)", cat:"Sight", notes:"Floating torii gate. Check the tide table — high tide for photos, low tide to walk out."},
+    {id:"p11", pref:34, name:"Peace Memorial Park & Museum", cat:"Culture", notes:"Plan 2–3 hours. Okonomiyaki (Hiroshima-style) nearby at Okonomimura."},
+    {id:"p12", pref:1, name:"Sapporo & Odori Park", cat:"Sight", notes:"Snow Festival in Feb; miso ramen in Susukino's Ramen Alley."},
+    {id:"p13", pref:1, name:"Furano & Biei", cat:"Nature", notes:"Lavender fields in July, Blue Pond at Biei. Rent a car."},
+    {id:"p14", pref:40, name:"Fukuoka Yatai Stalls", cat:"Food", notes:"Open-air food stalls along the Naka river — tonkotsu ramen's birthplace."},
+    {id:"p15", pref:20, name:"Jigokudani Snow Monkey Park", cat:"Nature", notes:"Monkeys bathe in hot springs Dec–Mar. Stay in Yudanaka onsen town."},
+    {id:"p16", pref:17, name:"Kenroku-en Garden (Kanazawa)", cat:"Nature", notes:"One of Japan's top three gardens. Pair with the 21st Century Museum and Omicho market."},
+    {id:"p17", pref:47, name:"Churaumi Aquarium & Kouri Island", cat:"Sight", notes:"Whale sharks! Drive the Kouri bridge for the best beaches."},
+    {id:"p18", pref:14, name:"Kamakura & Enoshima", cat:"Culture", notes:"Great Buddha, Hase-dera, then the Enoden line along the coast."},
+    {id:"p19", pref:21, name:"Shirakawa-go", cat:"Sight", notes:"Gassho-zukuri farmhouses. Bus from Takayama or Kanazawa; magical under snow."},
+    {id:"p20", pref:22, name:"Mt. Fuji viewpoints (Hakone side)", cat:"Nature", notes:"Clearest views Nov–Feb mornings. Lake Kawaguchiko panorama ropeway."}
+  ],
+  route: [
+    {id:"p1",day:1},{id:"p3",day:1},{id:"p2",day:1},
+    {id:"p18",day:2},
+    {id:"p15",day:3},
+    {id:"p16",day:4},{id:"p19",day:4},
+    {id:"p4",day:5},{id:"p5",day:5},
+    {id:"p9",day:6},
+    {id:"p7",day:7},
+    {id:"p11",day:8},{id:"p10",day:8},
+    {id:"p14",day:9}
+  ]
+};
+
+// ---- state ----
+const KEY = "japan-trip-planner-v1";
+let state = load();
+let selectedPref = null;
+let mapHover = null;
+
+function normalizeRoute(route){
+  // migrate old format (array of id strings) and keep stops sorted by day
+  const arr = (route||[]).map(r => typeof r==="string" ? {id:r, day:1} : {id:r.id, day:Math.max(1, +r.day||1)});
+  return arr.sort((a,b)=>a.day-b.day); // Array.prototype.sort is stable: in-day order kept
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const s = JSON.parse(raw); if(s && Array.isArray(s.places)){ s.route = normalizeRoute(s.route); return s; } }
+  }catch(e){}
+  const s = JSON.parse(JSON.stringify(SAMPLE)); s.route = normalizeRoute(s.route); return s;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function uid(){ return "p" + Math.random().toString(36).slice(2,9); }
+function placesIn(pref){ return state.places.filter(p=>p.pref===pref); }
+function byId(id){ return state.places.find(p=>p.id===id); }
+function onRoute(id){ return state.route.some(r=>r.id===id); }
+function maxDay(){ return state.route.reduce((m,r)=>Math.max(m,r.day), 0); }
+
+// ---- places database (read-only catalog, loaded from places-db.json) ----
+let catalog = {};        // pref code -> [{n, la, ln, d}]
+let dbQuery = "";
+fetch("places-db.json").then(r=>r.json()).then(db=>{
+  catalog[db.pref] = db.places.map(p=>({...p, n:p.n.replace(/\s*\n\s*/g," · ")}));
+  renderAll();
+}).catch(()=>{});
+function catalogIn(pref){ return catalog[pref] || []; }
+function mapsLink(p){ return `https://www.google.com/maps?q=${p.la},${p.ln}`; }
+function savedMatch(pref, name){ return placesIn(pref).find(x=>x.name.toLowerCase()===name.toLowerCase()); }
+
+// ---- map ----
+const holder = document.getElementById("map-holder");
+function prefColor(code){
+  if(code===selectedPref) return "#f0b429";
+  const inRoute = state.route.some(r=>{ const p=byId(r.id); return p && p.pref===code; });
+  if(inRoute) return "#5aa3c7";
+  if(placesIn(code).length) return "#e05a72";
+  return "#3a3e47";
+}
+function drawMap(){
+  holder.innerHTML = "";
+  new jpmap.japanMap(holder, {
+    width: Math.min(640, holder.clientWidth || 640),
+    movesIslands: true,
+    lang: "en",
+    showsPrefectureName: false,
+    borderLineColor: "#15171c",
+    borderLineWidth: 0.6,
+    lineColor: "#454b57",
+    backgroundColor: "transparent",
+    areas: Object.keys(PREF_NAMES).map(c=>({code:+c, color: prefColor(+c)})),
+    onSelect: d => { selectedPref = d.code; renderAll(); },
+    onHover: d => {
+      if(mapHover!==d.code){ mapHover=d.code;
+        const n = placesIn(d.code).length;
+        document.getElementById("hover-name").textContent =
+          (PREF_NAMES[d.code]||d.name) + (n? ` · ${n} place${n>1?"s":""}` : "");
+      }
+    },
+    onHoverOut: ()=>{ mapHover=null; document.getElementById("hover-name").innerHTML="&nbsp;"; }
+  });
+  // The library resolves the clicked prefecture from the last mousemove, so a tap
+  // or click with no prior move over the canvas selects nothing. Replay the click
+  // position as a mousemove first (capture phase runs before the library's handler).
+  const canvas = holder.querySelector("canvas");
+  if(canvas){
+    canvas.addEventListener("mousedown", (e)=>{
+      const mv = new MouseEvent("mousemove", {bubbles:false, clientX:e.clientX, clientY:e.clientY});
+      Object.defineProperty(mv, "pageX", {value: e.pageX});
+      Object.defineProperty(mv, "pageY", {value: e.pageY});
+      canvas.dispatchEvent(mv);
+    }, true);
+  }
+}
+
+// ---- prefecture panel ----
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function renderPref(){
+  const el = document.getElementById("pref-content");
+  if(!selectedPref){
+    el.innerHTML = '<div class="empty">Click a prefecture on the map to view its destinations and recommendations, or to add your own.</div>';
+    return;
+  }
+  const list = placesIn(selectedPref);
+  let html = `<div class="pref-title"><h3>${PREF_NAMES[selectedPref]}</h3><small>${list.length} saved</small></div>`;
+  if(!list.length) html += '<div class="empty">Nothing saved here yet — add your first place below.</div>';
+  for(const p of list){
+    const inRoute = onRoute(p.id);
+    html += `<div class="place">
+      <div class="place-top"><b>${esc(p.name)}</b>${p.lat? `<a class="maplink" href="https://www.google.com/maps?q=${p.lat},${p.lng}" target="_blank" rel="noopener">map ↗</a>`:""}<span class="cat">${esc(p.cat)}</span></div>
+      ${p.notes? `<p>${esc(p.notes)}</p>`:""}
+      <div class="actions">
+        <button class="primary" data-act="route" data-id="${p.id}">${inRoute? "✓ On route":"+ Route"}</button>
+        <button data-act="del" data-id="${p.id}">Delete</button>
+      </div>
+    </div>`;
+  }
+  html += `<form class="add" id="add-form">
+    <input name="name" placeholder="Place name (e.g. Ghibli Museum)" required>
+    <div style="display:flex;gap:8px">
+      <select name="cat">${CATS.map(c=>`<option>${c}</option>`).join("")}</select>
+    </div>
+    <textarea name="notes" placeholder="Notes / recommendation (optional)"></textarea>
+    <button class="primary" type="submit">Add place to ${PREF_NAMES[selectedPref]}</button>
+  </form>`;
+  const cat = catalogIn(selectedPref);
+  if(cat.length){
+    html += `<div class="db-sec">
+      <h2>Place database · ${cat.length.toLocaleString()}</h2>
+      <input id="db-search" placeholder="Search places (e.g. shrine, garden, museum…)" value="${esc(dbQuery)}" autocomplete="off">
+      <div id="db-results"></div>
+    </div>`;
+  }
+  el.innerHTML = html;
+  if(cat.length){
+    renderDbResults();
+    const inp = el.querySelector("#db-search");
+    inp.oninput = ()=>{ dbQuery = inp.value; renderDbResults(); };
+  }
+
+  el.querySelectorAll("button[data-act]").forEach(b=>{
+    b.onclick = (e)=>{
+      e.preventDefault();
+      const id = b.dataset.id;
+      if(b.dataset.act==="del"){
+        state.places = state.places.filter(p=>p.id!==id);
+        state.route = state.route.filter(r=>r.id!==id);
+      } else {
+        if(onRoute(id)) state.route = state.route.filter(r=>r.id!==id);
+        else state.route.push({id, day: maxDay() || 1});
+      }
+      save(); renderAll();
+    };
+  });
+  function renderDbResults(){
+    const box = el.querySelector("#db-results");
+    if(!box) return;
+    const q = dbQuery.trim().toLowerCase();
+    const all = catalogIn(selectedPref);
+    const hits = q ? all.filter(p => p.n.toLowerCase().includes(q) || (p.d && p.d.toLowerCase().includes(q))) : all;
+    const shown = hits.slice(0, 30);
+    let h = `<div class="db-count">${hits.length.toLocaleString()} match${hits.length===1?"":"es"}${hits.length>30?" · showing first 30":""}</div>`;
+    for(let i=0;i<shown.length;i++){
+      const p = shown[i];
+      const saved = savedMatch(selectedPref, p.n);
+      h += `<div class="db-item">
+        <div class="db-top"><b>${esc(p.n)}</b>
+          <a href="${mapsLink(p)}" target="_blank" rel="noopener" title="Open in Google Maps">map ↗</a>
+        </div>
+        ${p.d? `<p>${esc(p.d)}</p>`:""}
+        <div class="actions">
+          <button class="primary" data-db="${all.indexOf(p)}">${saved? "✓ Saved":"+ Save"}</button>
+        </div>
+      </div>`;
+    }
+    box.innerHTML = h;
+    box.querySelectorAll("button[data-db]").forEach(b=>{
+      b.onclick = ()=>{
+        const p = all[+b.dataset.db];
+        const existing = savedMatch(selectedPref, p.n);
+        if(existing){
+          state.places = state.places.filter(x=>x.id!==existing.id);
+          state.route = state.route.filter(r=>r.id!==existing.id);
+        } else {
+          state.places.push({id:uid(), pref:selectedPref, name:p.n, cat:"Sight", notes:p.d||"", lat:p.la, lng:p.ln});
+        }
+        save(); renderAll();
+      };
+    });
+  }
+  document.getElementById("add-form").onsubmit = (e)=>{
+    e.preventDefault();
+    const f = new FormData(e.target);
+    state.places.push({id:uid(), pref:selectedPref, name:f.get("name").trim(), cat:f.get("cat"), notes:f.get("notes").trim()});
+    save(); renderAll();
+  };
+}
+
+// ---- route panel ----
+function renderRoute(){
+  const el = document.getElementById("route-list");
+  state.route = normalizeRoute(state.route);
+  const entries = state.route.map((r,i)=>({r, i, p: byId(r.id)})).filter(e=>e.p);
+  if(!entries.length){
+    el.innerHTML = '<div class="empty">No stops yet. Open a prefecture and press “+ Route” on a place.</div>';
+    return;
+  }
+  const lastDay = maxDay();
+  let html = "", curDay = null, n = 0;
+  for(const e of entries){
+    if(e.r.day !== curDay){
+      curDay = e.r.day;
+      const prefs = [...new Set(entries.filter(x=>x.r.day===curDay).map(x=>PREF_NAMES[x.p.pref]))].join(" · ");
+      html += `<div class="day-head"><b>Day ${curDay}</b><small>${prefs}</small></div>`;
+    }
+    n++;
+    const dayOpts = Array.from({length:lastDay+1},(_,k)=>k+1)
+      .map(d=>`<option value="${d}"${d===e.r.day?" selected":""}>${d}</option>`).join("");
+    html += `
+    <div class="route-stop">
+      <div class="num">${n}</div>
+      <div class="info"><b>${esc(e.p.name)}</b><small>${PREF_NAMES[e.p.pref]} · ${esc(e.p.cat)}</small></div>
+      <select class="day-sel" data-i="${e.i}" title="Day">${dayOpts}</select>
+      <div class="btns">
+        <button data-mv="-1" data-i="${e.i}" title="Move up">▲</button>
+        <button data-mv="1" data-i="${e.i}" title="Move down">▼</button>
+        <button data-rm="${e.i}" title="Remove">✕</button>
+      </div>
+    </div>`;
+  }
+  el.innerHTML = html;
+  el.querySelectorAll("select.day-sel").forEach(s=>{
+    s.onchange = ()=>{ state.route[+s.dataset.i].day = +s.value; save(); renderAll(); };
+  });
+  el.querySelectorAll("button").forEach(b=>{
+    b.onclick = ()=>{
+      if(b.dataset.rm!==undefined){ state.route.splice(+b.dataset.rm,1); }
+      else {
+        const i=+b.dataset.i, j=i+ +b.dataset.mv;
+        if(j<0||j>=state.route.length) return;
+        const a=state.route[i], o=state.route[j];
+        if(a.day===o.day){ [state.route[i],state.route[j]]=[o,a]; }
+        else { a.day = o.day; } // crossing a day boundary moves the stop into that day
+      }
+      save(); renderAll();
+    };
+  });
+}
+
+// ---- global search: find any location (saved or database) and add it to the route ----
+function globalSearch(q){
+  q = q.trim().toLowerCase();
+  if(q.length < 2) return [];
+  const out = [];
+  for(const p of state.places){
+    if(p.name.toLowerCase().includes(q) || (p.notes||"").toLowerCase().includes(q))
+      out.push({kind:"saved", id:p.id, name:p.name, pref:p.pref, sub:p.cat});
+  }
+  for(const pref of Object.keys(catalog)){
+    for(const p of catalog[pref]){
+      if(out.length >= 20) break;
+      if(p.n.toLowerCase().includes(q) || (p.d && p.d.toLowerCase().includes(q))){
+        const saved = savedMatch(+pref, p.n);
+        if(saved){ if(!out.some(o=>o.id===saved.id)) out.push({kind:"saved", id:saved.id, name:saved.name, pref:+pref, sub:saved.cat}); }
+        else out.push({kind:"db", ref:p, name:p.n, pref:+pref, sub:p.d? p.d.slice(0,60) : "database"});
+      }
+    }
+  }
+  return out.slice(0,20);
+}
+function addStop(id){
+  if(!onRoute(id)) state.route.push({id, day: maxDay() || 1});
+  save(); renderAll();
+}
+const gIn = document.getElementById("global-search");
+const gOut = document.getElementById("global-results");
+gIn.oninput = ()=>{
+  const hits = globalSearch(gIn.value);
+  if(!gIn.value.trim()){ gOut.innerHTML=""; return; }
+  if(!hits.length){ gOut.innerHTML = '<div class="db-count">No matches.</div>'; return; }
+  gOut.innerHTML = hits.map((h,i)=>`
+    <div class="g-row">
+      <div class="g-info"><b>${esc(h.name)}</b><small>${PREF_NAMES[h.pref]} · ${esc(h.sub)}</small></div>
+      <button class="primary" data-g="${i}">${h.kind==="saved" && onRoute(h.id) ? "✓" : "+"}</button>
+    </div>`).join("");
+  gOut.querySelectorAll("button[data-g]").forEach(b=>{
+    b.onclick = ()=>{
+      const h = hits[+b.dataset.g];
+      let id = h.id;
+      if(h.kind==="db"){
+        const p = h.ref;
+        const existing = savedMatch(h.pref, p.n);
+        if(existing) id = existing.id;
+        else { id = uid(); state.places.push({id, pref:h.pref, name:p.n, cat:"Sight", notes:p.d||"", lat:p.la, lng:p.ln}); }
+      }
+      addStop(id);
+      gIn.value=""; gOut.innerHTML=""; gIn.focus();
+    };
+  });
+};
+
+// ---- footer actions ----
+document.getElementById("export-btn").onclick = ()=>{
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "japan-trip.json"; a.click();
+  URL.revokeObjectURL(a.href);
+};
+document.getElementById("import-btn").onclick = ()=> document.getElementById("import-file").click();
+document.getElementById("import-file").onchange = (e)=>{
+  const file = e.target.files[0]; if(!file) return;
+  file.text().then(t=>{
+    try{
+      const s = JSON.parse(t);
+      if(s && Array.isArray(s.places) && Array.isArray(s.route)){ s.route=normalizeRoute(s.route); state=s; save(); renderAll(); }
+      else alert("That file doesn't look like a trip export.");
+    }catch(err){ alert("Couldn't parse that file."); }
+  });
+  e.target.value = "";
+};
+document.getElementById("reset-btn").onclick = ()=>{
+  if(confirm("Replace everything with the sample destinations?")){
+    state = JSON.parse(JSON.stringify(SAMPLE)); save(); renderAll();
+  }
+};
+
+function renderAll(){ drawMap(); renderPref(); renderRoute(); }
+renderAll();
+window.addEventListener("resize", ()=>{ clearTimeout(window.__rz); window.__rz=setTimeout(drawMap,200); });
+</script>
+</body>
+</html>
